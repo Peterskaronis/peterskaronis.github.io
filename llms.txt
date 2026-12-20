@@ -49,8 +49,6 @@ Website: https://techimpossible.com. Area served: Canada, United States, remote 
 ## Selected Projects
 
 - **Running a Multi-Agent Security Company**: How Techimpossible uses autonomous agents across engineering, ops, compliance, and delivery.
-- **Techimpossible Vantage**: Endpoint AI governance combining macOS Santa telemetry, Fleet/osquery, and Cloudflare AI Gateway.
-- **Argus**: Continuous attack-surface and VM security scanning built for SMEs.
 - **BSides Vancouver 2025: Beyond Algorithms**: Why human reasoning and agency must come before AI automation in compliance.
 - [Homeopathy Library](https://homeopathylibrary.com/): Open-access historical archive with a Cloudflare Workers search engine.
 
