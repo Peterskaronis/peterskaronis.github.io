@@ -4,7 +4,7 @@
   "site": {
     "url": "https://skaronis.com",
     "title": "Peter Skaronis",
-    "tagline": "Founder & CEO of Techimpossible. vCISO, GRC instructor, and builder of AI-native security tooling.",
+    "tagline": "Founder & CEO of Techimpossible Security Inc. in Vancouver. vCISO, Cybersecurity GRC instructor, and builder of AI-native security tooling.",
     "summary": "Personal site of Peter Skaronis — Founder & CEO of Techimpossible Security Inc. in Vancouver. vCISO, Cybersecurity GRC instructor, and builder of AI-native security tooling and multi-agent workflows.",
     "image": "https://skaronis.com/og.png",
     "locale": "en",
@@ -96,18 +96,6 @@
     {
       "name": "Running a Multi-Agent Security Company",
       "description": "How Techimpossible uses autonomous agents across engineering, ops, compliance, and delivery.",
-      "url": null,
-      "writeupUrl": null
-    },
-    {
-      "name": "Techimpossible Vantage",
-      "description": "Endpoint AI governance combining macOS Santa telemetry, Fleet/osquery, and Cloudflare AI Gateway.",
-      "url": null,
-      "writeupUrl": null
-    },
-    {
-      "name": "Argus",
-      "description": "Continuous attack-surface and VM security scanning built for SMEs.",
       "url": null,
       "writeupUrl": null
     },
