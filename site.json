@@ -1,11 +1,11 @@
 {
-  "_comment": "Single source of truth for who Peter is, what Techimpossible sells, and what he is building. scripts/update-seo.js renders this into the homepage Projects list, llms.txt, sitemap.xml and the structured data. Edit here, run `make seo`, and every surface updates together.",
+  "_comment": "Single source of truth for who Peter is, what Techimpossible sells, and what he is building. scripts/update-seo.js renders this into the homepage Selected Projects list, llms.txt, sitemap.xml and the structured data. Edit here, run `make seo`, and every surface updates together.",
 
   "site": {
     "url": "https://skaronis.com",
     "title": "Peter Skaronis",
-    "tagline": "Cybersecurity consultant. vCISO. I write, build things, and help startups with security that works.",
-    "summary": "Personal site of Peter Skaronis — cybersecurity consultant, vCISO, and founder of Techimpossible. Essays on security, compliance and the constraints people do not notice, plus the tools and games he builds.",
+    "tagline": "Founder & CEO of Techimpossible. vCISO, GRC instructor, and builder of AI-native security tooling.",
+    "summary": "Personal site of Peter Skaronis — Founder & CEO of Techimpossible Security Inc. in Vancouver. vCISO, Cybersecurity GRC instructor, and builder of AI-native security tooling and multi-agent workflows.",
     "image": "https://skaronis.com/og.png",
     "locale": "en",
     "twitter": "@peter_skaronis"
@@ -14,10 +14,11 @@
   "person": {
     "name": "Peter Skaronis",
     "alternateName": "Πέτρος Σκαρώνης",
-    "jobTitle": "Cybersecurity Consultant & vCISO",
+    "jobTitle": "Founder & CEO, Techimpossible Security Inc.",
     "location": "Vancouver, British Columbia, Canada",
     "origin": "Greece",
     "photo": "https://skaronis.com/assets/Peter-Skaronis-Profile-Photo-Small-circle.webp",
+    "about": "Founder & CEO of Techimpossible Security Inc. in Vancouver, with 15+ years building security and compliance programs across the UK and Canada. I work as a vCISO for growing tech companies, teach Cybersecurity GRC at Vancouver Community College, and build AI-native security tooling and multi-agent workflows.",
     "expertise": [
       "Cybersecurity",
       "Virtual CISO (vCISO)",
@@ -27,7 +28,8 @@
       "HIPAA",
       "Risk Management",
       "Security Compliance",
-      "AI Governance"
+      "AI Governance",
+      "Multi-agent workflows"
     ],
     "profiles": [
       "https://www.linkedin.com/in/peterskaronis/",
@@ -76,7 +78,7 @@
     {
       "name": "Essays",
       "url": "https://blog.skaronis.com",
-      "description": "Long-form writing on invisible constraints — geographic, economic and psychological — drawn from lived experience rather than advice."
+      "description": "Long-form writing on security, compliance, agency, and the constraints people do not notice — drawn from lived experience rather than advice."
     },
     {
       "name": "Cybersecurity Notes",
@@ -87,6 +89,39 @@
       "name": "Archive",
       "url": "https://skaronis.com/archive",
       "description": "Every post, grouped by year and month."
+    }
+  ],
+
+  "selectedProjects": [
+    {
+      "name": "Running a Multi-Agent Security Company",
+      "description": "How Techimpossible uses autonomous agents across engineering, ops, compliance, and delivery.",
+      "url": null,
+      "writeupUrl": null
+    },
+    {
+      "name": "Techimpossible Vantage",
+      "description": "Endpoint AI governance combining macOS Santa telemetry, Fleet/osquery, and Cloudflare AI Gateway.",
+      "url": null,
+      "writeupUrl": null
+    },
+    {
+      "name": "Argus",
+      "description": "Continuous attack-surface and VM security scanning built for SMEs.",
+      "url": null,
+      "writeupUrl": null
+    },
+    {
+      "name": "BSides Vancouver 2025: Beyond Algorithms",
+      "description": "Why human reasoning and agency must come before AI automation in compliance.",
+      "url": null,
+      "writeupUrl": null
+    },
+    {
+      "name": "Homeopathy Library",
+      "description": "Open-access historical archive with a Cloudflare Workers search engine.",
+      "url": "https://homeopathylibrary.com",
+      "writeupUrl": null
     }
   ],
 

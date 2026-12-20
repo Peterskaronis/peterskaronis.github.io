@@ -718,6 +718,17 @@ test('every built page outside the skip list carries exactly one menu', () => {
   }
 });
 
+test('page shells share one chrome width so the header does not shrink between pages', () => {
+  const css = fs.readFileSync(path.join(seo.ROOT, 'styles.css'), 'utf8');
+  assert.ok(/scrollbar-gutter:\s*stable/.test(css), 'missing scrollbar-gutter: stable');
+  // The three shell classes are declared together at 900px. A return to a
+  // separate 700px .container-narrow would recreate the Home ↔ About jump.
+  assert.ok(
+    /\.container,\s*\n\.container-narrow,\s*\n\.container-wide\s*\{\s*\n\s*max-width:\s*900px;/.test(css),
+    'container shells must share max-width: 900px'
+  );
+});
+
 // Cloudflare Pages serves index.html with a 200 for every unknown path when the
 // site has no top-level 404.html. Google reads that as a soft 404 and can index
 // junk URLs as copies of the homepage.
