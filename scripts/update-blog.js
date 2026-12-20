@@ -343,7 +343,7 @@ ${jsonLdScript({
     </style>
 </head>
 <body>
-    <div class="container">
+    <div class="container-narrow">
         <header>
             <a href="/archive" class="back-link">&larr; Archive</a>
             <h1>${escapeHtml(post.title)}</h1>
