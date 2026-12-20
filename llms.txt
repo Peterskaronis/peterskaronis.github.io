@@ -1,8 +1,8 @@
 # Peter Skaronis
 
-> Personal site of Peter Skaronis — cybersecurity consultant, vCISO, and founder of Techimpossible. Essays on security, compliance and the constraints people do not notice, plus the tools and games he builds.
+> Personal site of Peter Skaronis — Founder & CEO of Techimpossible Security Inc. in Vancouver. vCISO, Cybersecurity GRC instructor, and builder of AI-native security tooling and multi-agent workflows.
 
-Peter Skaronis is a Cybersecurity Consultant & vCISO based in Vancouver, British Columbia, Canada, originally from Greece, and the founder of Techimpossible. He works on Cybersecurity, Virtual CISO (vCISO), SOC 2, ISO 27001, ISO 42001, HIPAA. Contact: peter.skaronis@techimpossible.com.
+Peter Skaronis is the Founder & CEO, Techimpossible Security Inc., based in Vancouver, British Columbia, Canada, originally from Greece. Founder & CEO of Techimpossible Security Inc. in Vancouver, with 15+ years building security and compliance programs across the UK and Canada. I work as a vCISO for growing tech companies, teach Cybersecurity GRC at Vancouver Community College, and build AI-native security tooling and multi-agent workflows. Areas of work include Cybersecurity, Virtual CISO (vCISO), SOC 2, ISO 27001, ISO 42001, HIPAA. Contact: peter.skaronis@techimpossible.com.
 
 ## Techimpossible
 
@@ -19,7 +19,7 @@ Website: https://techimpossible.com. Area served: Canada, United States, remote 
 
 ## Writing
 
-- [Essays](https://blog.skaronis.com): Long-form writing on invisible constraints — geographic, economic and psychological — drawn from lived experience rather than advice.
+- [Essays](https://blog.skaronis.com): Long-form writing on security, compliance, agency, and the constraints people do not notice — drawn from lived experience rather than advice.
 - [Cybersecurity Notes](https://notes.techimpossible.com): Technical notes on security practice, frameworks and compliance.
 - [Archive](https://skaronis.com/archive): Every post, grouped by year and month.
 
@@ -46,6 +46,14 @@ Website: https://techimpossible.com. Area served: Canada, United States, remote 
 - [The Art of Photography](https://skaronis.com/blog/the-art-of-photography/): 2023-01-13 — A picture is worth a thousand words. Every time I heard or read this quote I was always looking at photos, trying to see what was in the shot. It was only…
 - [Why Are You Vegan?](https://skaronis.com/blog/why-are-you-vegan/): 2023-01-13 — One night our son was crying so loud and I couldn't hear a thing. My wife, frustrated and exhausted, punched me on the shoulder and I rolled over and fell off…
 
+## Selected Projects
+
+- **Running a Multi-Agent Security Company**: How Techimpossible uses autonomous agents across engineering, ops, compliance, and delivery.
+- **Techimpossible Vantage**: Endpoint AI governance combining macOS Santa telemetry, Fleet/osquery, and Cloudflare AI Gateway.
+- **Argus**: Continuous attack-surface and VM security scanning built for SMEs.
+- **BSides Vancouver 2025: Beyond Algorithms**: Why human reasoning and agency must come before AI automation in compliance.
+- [Homeopathy Library](https://homeopathylibrary.com/): Open-access historical archive with a Cloudflare Workers search engine.
+
 ## Projects
 
 - [Homeopathy Library](https://homeopathylibrary.com/): Classical homeopathic materia medica \(Boericke, Clarke, Kent, Hering and others\) in one library, searchable by remedy, condition or symptom, in English and Greek.
@@ -69,5 +77,5 @@ Website: https://techimpossible.com. Area served: Canada, United States, remote 
 
 ## Optional
 
-- [About](https://skaronis.com/about): Background, and why he writes about invisible constraints.
+- [About](https://skaronis.com/about): Background, experience, and why he writes about invisible constraints.
 - [Now](https://skaronis.com/now): What he is focused on at the moment.
