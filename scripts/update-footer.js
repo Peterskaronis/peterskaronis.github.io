@@ -10,7 +10,7 @@
  * navigation, and before this no page had any: section pages linked only to
  * Home, About and Now through the footer.
  *
- * The Braun shell: a fixed 240px cream sidebar (portrait, primary nav with
+ * The Braun shell: a fixed 240px cream sidebar (ensō mark, primary nav with
  * icons, Connect group, Say hello CTA) plus a quiet centered footer. Mobile
  * collapses the sidebar into a sticky top bar with a drawer toggle.
  *
@@ -81,7 +81,15 @@ const FOOTER_LINKS = [
 
 const COPYRIGHT = 'Made in Vancouver \u{1F1E8}\u{1F1E6}';
 const CONTACT_EMAIL = 'peter.skaronis@techimpossible.com';
-const PHOTO = '/assets/Peter-Skaronis-Profile-Photo-Small-circle.webp';
+
+// Open brushstroke zen circle (ensō). Inline so every page shares one mark
+// without another asset request; color comes from CSS via currentColor.
+const SIDEBAR_ENSO = [
+  '<svg class="sidebar-enso" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" focusable="false">',
+  // Open at ~1–2 o’clock so the gap reads at 36–40px; slight oval for brush feel.
+  '<path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M31.4 13.2c4.2 4.2 5.1 11.4 1.6 16.8-4.2 6.4-13.4 8.2-20.2 3.8C6.2 29.6 3.8 20.2 7.8 13.6c3.4-5.6 10.6-8.4 17.2-6.6"/>',
+  '</svg>'
+].join('');
 
 function renderFooter(indent = '    ') {
   const links = FOOTER_LINKS
@@ -125,13 +133,13 @@ function renderNav(indent, urlPath) {
 
   // Brand link stays a plain home affordance; aria-current lives on the Home
   // nav item so only one landmark is marked current (a11y + sitelinks clarity).
-  // Desktop shows only the portrait (name is redundant next to the hero);
+  // Desktop shows only the ensō (name is redundant next to the hero);
   // .sidebar-name stays in the DOM for the mobile top bar via CSS.
   return [
     `${indent}${NAV_START}`,
     `${indent}<aside class="site-sidebar" id="site-sidebar">`,
     `${indent}    <a href="/" class="sidebar-profile site-nav-home" aria-label="Peter Skaronis — Home">`,
-    `${indent}        <img class="sidebar-photo" src="${PHOTO}" width="64" height="64" alt="" decoding="async">`,
+    `${indent}        ${SIDEBAR_ENSO}`,
     `${indent}        <span class="sidebar-name">Peter Skaronis</span>`,
     `${indent}    </a>`,
     `${indent}    <button type="button" class="sidebar-toggle" id="sidebar-toggle" aria-controls="site-sidebar" aria-expanded="false">Menu</button>`,
