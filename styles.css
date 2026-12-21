@@ -649,6 +649,43 @@ a.case-card:hover {
     margin: 0;
 }
 
+/* Braun 16:9 card covers — text first on company/case, thumbnail-first on side */
+.card-media {
+    margin: 16px 0 0;
+    padding: 0;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    border-radius: calc(var(--radius) - 4px);
+    box-shadow: 0 0 0 1px var(--hairline);
+    background: rgba(3, 9, 17, 0.04);
+}
+
+.card-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+}
+
+.company-card:hover .card-media img,
+.case-card:hover .card-media img,
+.side-card:hover .card-media img {
+    transform: scale(1.02);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card-media img {
+        transition: none;
+    }
+
+    .company-card:hover .card-media img,
+    .case-card:hover .card-media img,
+    .side-card:hover .card-media img {
+        transform: none;
+    }
+}
+
 /* -------------------------------------------------------------------------- */
 /* Selected / more projects                                                    */
 /* -------------------------------------------------------------------------- */
@@ -657,7 +694,7 @@ a.case-card:hover {
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 16px;
 }
 
 .case-card {
@@ -689,12 +726,38 @@ a.project-writeup:hover {
     list-style: none;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
+    gap: 16px;
 }
 
 .side-card {
-    padding: 16px 18px;
+    padding: 0 0 16px;
     height: 100%;
+    overflow: hidden;
+}
+
+.side-card .card-media {
+    margin: 0 0 14px;
+    border-radius: 0;
+    box-shadow: inset 0 0 0 1px var(--hairline);
+}
+
+.side-card .side-card-meta,
+.side-card .side-card-title,
+.side-card .side-card-desc {
+    margin-left: 18px;
+    margin-right: 18px;
+}
+
+.side-card .side-card-meta {
+    margin-bottom: 8px;
+}
+
+.side-card .side-card-title {
+    margin-bottom: 8px;
+}
+
+.side-card .side-card-desc {
+    margin-bottom: 0;
 }
 
 /* Legacy project-list (kept for any residual markup) */
