@@ -82,8 +82,8 @@ const FOOTER_LINKS = [
 const COPYRIGHT = 'Made in Vancouver \u{1F1E8}\u{1F1E6}';
 const CONTACT_EMAIL = 'peter.skaronis@techimpossible.com';
 
-// Peter's calligraphic brushstroke ensō. Root-absolute src so the same mark
-// resolves at /, /blog/<slug>/ and /library/<slug>/ (same rule as NAV_LINKS).
+// Calligraphic brushstroke ensō. Root-absolute path so the same mark works
+// at /, /blog/<slug>/ and /library/<slug>/ without relative-path drift.
 const SIDEBAR_ENSO =
   '<img src="/images/enso.webp" alt="" class="sidebar-enso" width="42" height="42" aria-hidden="true">';
 
