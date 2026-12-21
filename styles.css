@@ -71,9 +71,9 @@ a:focus-visible {
 
 .sidebar-profile {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 14px;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
     margin-bottom: 28px;
     text-decoration: none;
     color: inherit;
@@ -90,22 +90,21 @@ a:focus-visible {
     border-radius: 50%;
     object-fit: cover;
     background: var(--card-tint);
+    flex-shrink: 0;
 }
 
+/* Desktop: portrait only — name lives in the page hero. Mobile top bar
+   shows the name beside the Menu button (see max-width: 900px). */
 .sidebar-name {
+    display: none;
     font-size: 15px;
     font-weight: 600;
     letter-spacing: -0.01em;
     color: var(--text-primary);
     line-height: 1.3;
-}
-
-.sidebar-tagline {
-    display: block;
-    margin-top: 4px;
-    font-size: 12px;
-    line-height: 1.45;
-    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .site-nav {
@@ -431,21 +430,25 @@ footer.with-border {
     margin: 0;
 }
 
-.name-toggle {
+/* Stack EN/GR in one grid cell sized to the wider name — no wrap, no CLS. */
+.hero h1.name-toggle {
     cursor: default;
-    position: relative;
-    display: inline-block;
+    display: inline-grid;
+    grid-template-areas: "name";
+    align-items: baseline;
+    white-space: nowrap;
+    font-size: clamp(1.5rem, 4.6vw + 0.65rem, 2.5rem);
+    margin-bottom: 0;
 }
 
 .name-toggle .name-en,
 .name-toggle .name-gr {
+    grid-area: name;
+    white-space: nowrap;
     transition: opacity 0.35s ease;
 }
 
 .name-toggle .name-gr {
-    position: absolute;
-    left: 0;
-    top: 0;
     opacity: 0;
 }
 
@@ -572,8 +575,12 @@ footer.with-border {
 
 .company-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
     gap: 16px;
+}
+
+.company-grid .company-card {
+    max-width: none;
 }
 
 .company-card,
@@ -1219,9 +1226,10 @@ article strong {
         height: 36px;
     }
 
-    .sidebar-tagline { display: none; }
-
-    .sidebar-name { font-size: 14px; }
+    .sidebar-name {
+        display: block;
+        font-size: 14px;
+    }
 
     .site-nav,
     .sidebar-cta {
@@ -1249,13 +1257,7 @@ article strong {
         display: block;
     }
 
-    .site-sidebar.is-open .sidebar-tagline {
-        display: block;
-    }
-
     .site-sidebar.is-open .sidebar-profile {
-        flex-direction: column;
-        align-items: flex-start;
         margin-bottom: 24px;
     }
 
@@ -1305,13 +1307,19 @@ article strong {
 
     header h1,
     .page-title,
-    .hero h1 {
+    .hero h1:not(.name-toggle) {
         font-size: 32px;
     }
 
     .hero-intro {
         align-items: flex-start;
         gap: 14px;
+        min-width: 0;
+    }
+
+    .hero-intro .name-toggle {
+        min-width: 0;
+        max-width: 100%;
     }
 
     .hero-photo {
