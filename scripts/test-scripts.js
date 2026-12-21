@@ -764,9 +764,40 @@ test('Braun project renderers emit editorial cards', () => {
   assert.ok(projects.includes('case-list'), projects);
   assert.ok(projects.includes('case-card'), projects);
   assert.ok(projects.includes('link-arrow'), projects);
+  assert.ok(projects.includes('card-media'), projects);
+  assert.ok(projects.includes('width="1200"'), projects);
+  assert.ok(projects.includes('height="675"'), projects);
+  assert.ok(projects.includes('loading="lazy"'), projects);
+  assert.ok(projects.includes('/images/cards/multi-agent-security-company.webp'), projects);
   const more = seo.renderMoreProjects();
   assert.ok(more.includes('side-grid'), more);
   assert.ok(more.includes('side-card'), more);
+  assert.ok(more.includes('card-media'), more);
+  assert.ok(more.includes('/images/cards/lifelens.webp'), more);
+  assert.ok(!more.includes('Homeopathy Library'), 'featured projects stay out of More Projects');
+});
+
+test('Company card renders an eager 16:9 cover from site.json', () => {
+  const company = seo.renderCompany();
+  assert.ok(company.includes('company-card'), company);
+  assert.ok(company.includes('card-media'), company);
+  assert.ok(company.includes('loading="eager"'), company);
+  assert.ok(company.includes('/images/cards/techimpossible.webp'), company);
+  assert.ok(company.includes('alt=""'), company);
+  assert.ok(company.includes('decoding="async"'), company);
+});
+
+test('card media rejects unsafe image URLs', () => {
+  assert.strictEqual(seo.renderCardMedia('javascript:alert(1)'), '');
+  assert.strictEqual(seo.renderCardMedia(''), '');
+  assert.strictEqual(seo.renderCardMedia(null), '');
+  assert.ok(seo.renderCardMedia('/images/cards/x.webp').includes('src="/images/cards/x.webp"'));
+});
+
+test('card-media images beat the article img margin rule used by case cards', () => {
+  const css = fs.readFileSync(path.join(seo.ROOT, 'styles.css'), 'utf8');
+  assert.ok(/\.card-media img\s*\{[\s\S]*?margin:\s*0/.test(css), 'case cards are <article>; card-media imgs need margin: 0');
+  assert.ok(/prefers-reduced-motion:\s*reduce/.test(css), 'hover zoom must respect reduced motion');
 });
 
 test('archive and library pages load the shared Braun stylesheet', () => {
