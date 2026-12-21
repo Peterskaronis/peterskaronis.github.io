@@ -675,6 +675,7 @@ const PAGE_HEAD = '<body>\n    <div class="container">\n        <header>\n      
 test('the menu goes just before the page header, once', () => {
   const out = chrome.applyNav(PAGE_HEAD, 'about.html');
   assert.strictEqual((out.match(/<nav class="site-nav"/g) || []).length, 1);
+  assert.ok(out.includes('site-sidebar'), 'Braun sidebar missing');
   assert.ok(out.indexOf('site-nav:end') < out.indexOf('<header>'), out);
 });
 
@@ -685,10 +686,12 @@ test('a second run changes nothing', () => {
 
 test('the current section is marked, and only that one', () => {
   const post = chrome.applyNav(PAGE_HEAD, path.join('blog', 'x', 'index.html'));
-  assert.ok(post.includes('<a href="/blog/" aria-current="page">Blog</a>'), post);
+  assert.ok(/href="\/blog\/"[^>]*aria-current="page"/.test(post), post);
+  assert.ok(post.includes('nav-current'), post);
+  // Home profile link never gets aria-current on section pages; only the Writing item does.
   assert.strictEqual((post.match(/aria-current/g) || []).length, 1);
   const book = chrome.applyNav(PAGE_HEAD, path.join('library', 'some-book', 'index.html'));
-  assert.ok(book.includes('<a href="/library" aria-current="page">Library</a>'));
+  assert.ok(/href="\/library"[^>]*aria-current="page"/.test(book), book);
   const archive = chrome.applyNav(PAGE_HEAD, 'archive.html');
   assert.ok(!archive.includes('aria-current'), 'archive is not one of the menu sections');
 });
@@ -696,7 +699,11 @@ test('the current section is marked, and only that one', () => {
 test('the homepage gets the menu before its hero', () => {
   const home = chrome.applyNav('<div class="container">\n        <section class="hero">\n', 'index.html');
   assert.ok(home.indexOf('site-nav') < home.indexOf('class="hero"'));
-  assert.ok(home.includes('class="site-nav-home" aria-current="page"'));
+  assert.ok(home.includes('site-nav-home'));
+  assert.ok(/href="\/"[^>]*aria-current="page"[^>]*>[\s\S]*?<span>Home<\/span>/.test(home), home);
+  assert.strictEqual((home.match(/aria-current/g) || []).length, 1);
+  assert.ok(home.includes('Say hello'), 'sidebar CTA missing');
+  assert.ok(home.includes('Connect'), 'Connect group missing');
 });
 
 test('a page with no header and no hero is reported, not guessed at', () => {
@@ -711,6 +718,8 @@ test('every built page outside the skip list carries exactly one menu', () => {
   for (const rel of ['index.html', 'about.html', '404.html', 'blog/index.html', 'library/notes/index.html']) {
     const html = fs.readFileSync(path.join(seo.ROOT, rel), 'utf8');
     assert.strictEqual((html.match(/<nav class="site-nav"/g) || []).length, 1, rel);
+    assert.ok(html.includes('site-sidebar'), `${rel} missing Braun sidebar`);
+    assert.ok(html.includes('/scripts/site-shell.js'), `${rel} missing shell script`);
   }
   for (const rel of chrome.SKIP_FILES) {
     const html = fs.readFileSync(path.join(seo.ROOT, rel), 'utf8');
@@ -718,15 +727,28 @@ test('every built page outside the skip list carries exactly one menu', () => {
   }
 });
 
-test('page shells share one chrome width so the header does not shrink between pages', () => {
+test('page shells share one Braun content width so chrome does not jump between pages', () => {
   const css = fs.readFileSync(path.join(seo.ROOT, 'styles.css'), 'utf8');
   assert.ok(/scrollbar-gutter:\s*stable/.test(css), 'missing scrollbar-gutter: stable');
-  // The three shell classes are declared together at 900px. A return to a
-  // separate 700px .container-narrow would recreate the Home ↔ About jump.
+  assert.ok(/--content-max:\s*1044px/.test(css), 'missing Braun --content-max: 1044px');
+  assert.ok(/--sidebar-width:\s*240px/.test(css), 'missing Braun --sidebar-width: 240px');
+  assert.ok(/--accent:\s*#ee6029/.test(css), 'missing Braun accent');
+  assert.ok(/--sidebar-bg:\s*#faf5ee/.test(css), 'missing Braun sidebar cream');
+  // The three shell classes share one max-width token.
   assert.ok(
-    /\.container,\s*\n\.container-narrow,\s*\n\.container-wide\s*\{\s*\n\s*max-width:\s*900px;/.test(css),
-    'container shells must share max-width: 900px'
+    /\.container,\s*\n\.container-narrow,\s*\n\.container-wide\s*\{[\s\S]*?max-width:\s*var\(--content-max\)/.test(css),
+    'container shells must share max-width: var(--content-max)'
   );
+});
+
+test('Braun project renderers emit editorial cards', () => {
+  const projects = seo.renderProjects();
+  assert.ok(projects.includes('case-list'), projects);
+  assert.ok(projects.includes('case-card'), projects);
+  assert.ok(projects.includes('link-arrow'), projects);
+  const more = seo.renderMoreProjects();
+  assert.ok(more.includes('side-grid'), more);
+  assert.ok(more.includes('side-card'), more);
 });
 
 // Cloudflare Pages serves index.html with a 200 for every unknown path when the

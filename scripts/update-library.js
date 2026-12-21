@@ -181,7 +181,7 @@ function generateBookPageHTML(book, noteHtml) {
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html { font-size: 18px; }
@@ -231,7 +231,7 @@ function generateBookPageHTML(book, noteHtml) {
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
         }
         .book-meta h1 {
-            font-family: 'Instrument Serif', Georgia, serif;
+            font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             font-size: 2.2rem;
             font-weight: 400;
             line-height: 1.2;
@@ -265,7 +265,7 @@ function generateBookPageHTML(book, noteHtml) {
             border-bottom: 1px solid #333;
         }
         article h2 {
-            font-family: 'Instrument Serif', Georgia, serif;
+            font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             font-size: 1.6rem;
             font-weight: 400;
             color: #fff;
@@ -274,7 +274,7 @@ function generateBookPageHTML(book, noteHtml) {
         }
         article h2:first-child { margin-top: 0; }
         article h3 {
-            font-family: 'Instrument Serif', Georgia, serif;
+            font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             font-size: 1.3rem;
             font-weight: 400;
             color: #fff;
@@ -421,7 +421,7 @@ function generateLibraryHTML(books) {
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -475,7 +475,7 @@ function generateLibraryHTML(books) {
         }
 
         header h1 {
-            font-family: 'Instrument Serif', Georgia, serif;
+            font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             font-size: 3.5rem;
             font-weight: 400;
             line-height: 1.1;
@@ -539,7 +539,7 @@ function generateLibraryHTML(books) {
             display: flex;
             align-items: center;
             justify-content: center;
-            font-family: 'Instrument Serif', Georgia, serif;
+            font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             font-size: 2rem;
             color: #333;
         }
@@ -549,7 +549,7 @@ function generateLibraryHTML(books) {
         }
 
         .book-title {
-            font-family: 'Instrument Serif', Georgia, serif;
+            font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             font-size: 1rem;
             color: #fff;
             line-height: 1.3;
@@ -698,7 +698,7 @@ function generateNotesIndexHTML(books) {
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html { font-size: 18px; }
@@ -734,7 +734,7 @@ function generateNotesIndexHTML(books) {
         }
         .back-link:hover { color: #fff; }
         header h1 {
-            font-family: 'Instrument Serif', Georgia, serif;
+            font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             font-size: 3.5rem;
             font-weight: 400;
             line-height: 1.1;
@@ -790,7 +790,7 @@ function generateNotesIndexHTML(books) {
             display: flex;
             align-items: center;
             justify-content: center;
-            font-family: 'Instrument Serif', Georgia, serif;
+            font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             font-size: 1.5rem;
             color: #333;
         }
@@ -800,7 +800,7 @@ function generateNotesIndexHTML(books) {
             justify-content: center;
         }
         .book-title {
-            font-family: 'Instrument Serif', Georgia, serif;
+            font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             font-size: 1.15rem;
             color: #fff;
             line-height: 1.3;
