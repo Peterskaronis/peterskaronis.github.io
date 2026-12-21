@@ -671,7 +671,11 @@ function renderLlmsTxt() {
 
   out.push('## Projects');
   out.push('');
-  for (const p of SITE.projects) out.push(link(p.name, p.url, p.description));
+  for (const p of SITE.projects) {
+    const href = safeUrl(p.url);
+    if (href) out.push(link(p.name, href, p.description));
+    else out.push(`- **${escapeMarkdownInline(p.name)}**: ${escapeMarkdownInline(p.description)}`);
+  }
   out.push('');
 
   out.push('## Reading');
