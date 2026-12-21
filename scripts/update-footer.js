@@ -86,7 +86,8 @@ const CONTACT_EMAIL = 'peter.skaronis@techimpossible.com';
 // without another asset request; color comes from CSS via currentColor.
 const SIDEBAR_ENSO = [
   '<svg class="sidebar-enso" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" focusable="false">',
-  '<path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M27.8 8.4c5.4 2.6 8.6 8.4 7.7 14.6-1.1 7.4-8 12.8-15.6 12.3C11.8 34.8 5.4 28.7 5.1 20.8 4.7 12.6 10.8 5.6 19 5.2c3.2-.2 6.2.9 8.8 3.2"/>',
+  // Open at ~1–2 o’clock so the gap reads at 36–40px; slight oval for brush feel.
+  '<path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M31.4 13.2c4.2 4.2 5.1 11.4 1.6 16.8-4.2 6.4-13.4 8.2-20.2 3.8C6.2 29.6 3.8 20.2 7.8 13.6c3.4-5.6 10.6-8.4 17.2-6.6"/>',
   '</svg>'
 ].join('');
 
