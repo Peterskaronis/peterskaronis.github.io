@@ -751,6 +751,24 @@ test('Braun project renderers emit editorial cards', () => {
   assert.ok(more.includes('side-card'), more);
 });
 
+test('archive and library pages load the shared Braun stylesheet', () => {
+  for (const rel of [
+    'archive.html',
+    'library.html',
+    'library/notes/index.html',
+    'library/the-psychology-of-money/index.html'
+  ]) {
+    const html = fs.readFileSync(path.join(seo.ROOT, rel), 'utf8');
+    assert.ok(html.includes('href="/styles.css"'), `${rel} missing /styles.css`);
+    assert.ok(html.includes('site-sidebar'), `${rel} missing Braun sidebar`);
+    assert.ok(!html.includes('background: #0a0a0a'), `${rel} still has dark body background`);
+  }
+  const archiveTpl = fs.readFileSync(path.join(__dirname, 'update-posts.js'), 'utf8');
+  assert.ok(archiveTpl.includes('href="/styles.css"'), 'archive generator missing styles.css');
+  const libraryTpl = fs.readFileSync(path.join(__dirname, 'update-library.js'), 'utf8');
+  assert.strictEqual((libraryTpl.match(/href="\/styles\.css"/g) || []).length, 3, 'library generators missing styles.css');
+});
+
 // Cloudflare Pages serves index.html with a 200 for every unknown path when the
 // site has no top-level 404.html. Google reads that as a soft 404 and can index
 // junk URLs as copies of the homepage.

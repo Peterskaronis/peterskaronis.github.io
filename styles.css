@@ -1032,6 +1032,75 @@ a.project-writeup:hover {
 
 .book-notes-link:hover { text-decoration: underline; }
 
+.no-cover {
+    width: 100%;
+    aspect-ratio: 2/3;
+    background: var(--card-tint);
+    border: 1px solid var(--hairline);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.book-header {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+}
+
+.book-cover {
+    width: 140px;
+    flex-shrink: 0;
+}
+
+.book-cover img {
+    width: 100%;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(3, 9, 17, 0.08);
+}
+
+.book-meta h1 {
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    margin-bottom: 0.5rem;
+}
+
+.book-date {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.goodreads-link {
+    display: inline-block;
+    margin-top: 1rem;
+    font-size: 14px;
+    color: var(--accent);
+    font-weight: 500;
+}
+
+.empty-state {
+    padding: 3rem 0;
+    color: var(--text-secondary);
+}
+
+@media (max-width: 900px) {
+    .book-header {
+        flex-direction: column;
+        gap: 1.25rem;
+    }
+
+    .book-cover { width: 120px; }
+
+    .book-meta h1 { font-size: 28px; }
+}
+
 /* -------------------------------------------------------------------------- */
 /* Articles                                                                    */
 /* -------------------------------------------------------------------------- */
@@ -1161,10 +1230,14 @@ article strong {
 
     .site-sidebar.is-open {
         height: 100vh;
+        max-height: 100dvh;
         align-items: stretch;
         flex-direction: column;
+        flex-wrap: nowrap;
         padding: 16px;
+        overflow-x: hidden;
         overflow-y: auto;
+        overscroll-behavior: contain;
     }
 
     .site-sidebar.is-open .site-nav,
