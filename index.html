@@ -274,489 +274,12 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <style>
-        /* Homepage-specific styles — do not override root/body font-size or
-           site-nav metrics here; those live in styles.css so every page matches. */
-
-        /* Hero */
-        .hero {
-            padding: 5rem 0 4rem;
-            border-bottom: 1px solid #333;
-        }
-
-        .hero-intro {
-            display: flex;
-            align-items: center;
-            gap: 1.75rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .hero-photo {
-            width: 88px;
-            height: 88px;
-            border-radius: 50%;
-            object-fit: cover;
-            flex-shrink: 0;
-            border: 1px solid #333;
-            background: #141414;
-        }
-
-        .hero h1 {
-            font-family: 'Instrument Serif', Georgia, serif;
-            font-size: 3.75rem;
-            font-weight: 400;
-            line-height: 1.05;
-            letter-spacing: -0.03em;
-            margin: 0;
-            color: #fff;
-        }
-
-        .name-toggle {
-            cursor: default;
-            position: relative;
-            display: inline-block;
-        }
-
-        .name-toggle .name-en,
-        .name-toggle .name-gr {
-            transition: opacity 0.4s ease;
-        }
-
-        .name-toggle .name-gr {
-            position: absolute;
-            left: 0;
-            top: 0;
-            opacity: 0;
-        }
-
-        .name-toggle:hover .name-en {
-            opacity: 0;
-        }
-
-        .name-toggle:hover .name-gr {
-            opacity: 1;
-        }
-
-        .hero-subtitle {
-            font-size: 1.15rem;
-            font-weight: 400;
-            max-width: 42rem;
-            line-height: 1.5;
-            color: #b0b0b0;
-            margin: 0;
-        }
-
-        .hero-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.35rem 1.25rem;
-            margin-top: 1.5rem;
-            font-size: 0.9rem;
-        }
-
-        .hero-links a {
-            color: #a0a0a0;
-            text-decoration: none;
-        }
-
-        .hero-links a:hover {
-            color: #fff;
-            text-decoration: underline;
-            text-underline-offset: 0.3em;
-        }
-
-        .daily-quote {
-            margin-top: 2rem;
-            font-size: 0.85rem;
-            font-style: italic;
-            color: #c45c3e;
-            max-width: 500px;
-        }
-
-        .daily-quote .author {
-            font-style: normal;
-            color: #a0a0a0;
-            margin-top: 0.3rem;
-        }
-
-        .weeks-lived {
-            margin-top: 1.25rem;
-            font-size: 0.8rem;
-            color: #888;
-            font-variant-numeric: tabular-nums;
-        }
-
-        .weeks-lived a {
-            color: inherit;
-            text-decoration: none;
-            opacity: 0.85;
-            transition: opacity 0.2s;
-        }
-
-        .weeks-lived a:hover {
-            opacity: 1;
-            color: #fff;
-        }
-
-        /* Quiet latest strip — markers required by update-posts / update-seo */
-        .latest-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2.5rem;
-            padding: 2.5rem 0;
-            border-bottom: 1px solid #222;
-        }
-
-        .latest-item { min-width: 0; }
-
-        .latest-label {
-            display: block;
-            font-size: 0.7rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: #777;
-            margin-bottom: 0.75rem;
-        }
-
-        .latest-content {
-            display: block;
-            text-decoration: none;
-            transition: opacity 0.2s;
-        }
-
-        .latest-content:hover {
-            opacity: 0.8;
-            text-decoration: none;
-        }
-
-        .latest-title {
-            font-family: 'Instrument Serif', Georgia, serif;
-            font-size: 1.45rem;
-            font-weight: 400;
-            line-height: 1.3;
-            letter-spacing: -0.02em;
-            color: #fff;
-            margin: 0 0 0.35rem;
-        }
-
-        .latest-meta {
-            font-size: 0.8rem;
-            color: #888;
-            margin: 0;
-        }
-
-        .latest-source { color: #a0a0a0; }
-
-        /* Experience — compact rows with tabular dates */
-        .experience-list {
-            list-style: none;
-            margin: 0;
-            padding: 0;
-        }
-
-        .experience-list > li {
-            display: grid;
-            grid-template-columns: 9.5rem 1fr;
-            gap: 1.25rem;
-            padding: 1.1rem 0;
-            border-bottom: 1px solid #1f1f1f;
-            align-items: baseline;
-        }
-
-        .experience-list > li:first-child { padding-top: 0; }
-
-        .experience-list > li:last-child {
-            border-bottom: none;
-            padding-bottom: 0;
-        }
-
-        .experience-dates {
-            font-size: 0.8rem;
-            color: #888;
-            font-variant-numeric: tabular-nums;
-            letter-spacing: 0.01em;
-            white-space: nowrap;
-        }
-
-        .experience-body { min-width: 0; }
-
-        .experience-role {
-            font-family: 'Instrument Serif', Georgia, serif;
-            font-size: 1.2rem;
-            line-height: 1.3;
-            color: #e5e5e5;
-            /* Override .section-content p { margin-bottom: 1.5rem } so title
-               and detail sit as one compact row, not two spaced paragraphs. */
-            margin: 0 0 0.35rem;
-        }
-
-        .experience-title {
-            color: #d9896f;
-        }
-
-        a.experience-org {
-            color: #c45c3e;
-            text-decoration: none;
-            text-underline-offset: 0.2em;
-        }
-
-        a.experience-org:hover {
-            color: #e08a6e;
-            text-decoration: underline;
-            text-decoration-thickness: 1px;
-        }
-
-        .experience-detail {
-            font-size: 0.92rem;
-            line-height: 1.5;
-            color: #a0a0a0;
-            margin: 0;
-        }
-
-        .experience-detail a.experience-org {
-            font-weight: 500;
-        }
-
-        .experience-skills {
-            list-style: none;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.35rem;
-            margin: 0.6rem 0 0;
-            padding: 0;
-        }
-
-        .experience-skills li {
-            display: inline-block;
-            font-size: 0.7rem;
-            line-height: 1.25;
-            letter-spacing: 0.01em;
-            color: #8a8a8a;
-            border: 1px solid #2e2e2e;
-            background: transparent;
-            padding: 0.18rem 0.45rem;
-            border-radius: 2px;
-            white-space: nowrap;
-        }
-
-        .section-content .experience-role,
-        .section-content .experience-detail {
-            margin-bottom: 0;
-        }
-
-        .section-content .experience-role {
-            margin-bottom: 0.35rem;
-        }
-
-        /* Selected projects */
-        .project-list {
-            list-style: none;
-            margin: 0;
-            padding: 0;
-        }
-
-        .project-list li {
-            padding: 1.15rem 0;
-            border-bottom: 1px solid #1f1f1f;
-        }
-
-        .project-list li:first-child { padding-top: 0; }
-
-        .project-list li:last-child {
-            border-bottom: none;
-            padding-bottom: 0;
-        }
-
-        .project-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            gap: 1.25rem;
-        }
-
-        .project-title {
-            font-family: 'Instrument Serif', Georgia, serif;
-            font-size: 1.35rem;
-            line-height: 1.3;
-            color: #fff;
-            text-decoration: none;
-        }
-
-        a.project-title:hover {
-            text-decoration: underline;
-            text-underline-offset: 0.2em;
-        }
-
-        .project-writeup {
-            font-size: 0.78rem;
-            color: #777;
-            white-space: nowrap;
-            text-decoration: none;
-            flex-shrink: 0;
-        }
-
-        a.project-writeup:hover {
-            color: #fff;
-            text-decoration: underline;
-            text-underline-offset: 0.25em;
-        }
-
-        .project-writeup.is-pending {
-            color: #555;
-            font-style: italic;
-        }
-
-        .project-desc {
-            margin: 0.4rem 0 0;
-            font-size: 0.92rem;
-            line-height: 1.5;
-            color: #a0a0a0;
-            max-width: 38rem;
-        }
-
-        /* Company header with sticker */
-        .company-header {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .sticker {
-            width: 48px;
-            height: 48px;
-            border-radius: 10px;
-            box-shadow:
-                0 4px 8px rgba(0, 0, 0, 0.4),
-                0 1px 3px rgba(0, 0, 0, 0.3),
-                inset 0 1px 0 rgba(255, 255, 255, 0.2);
-            transform: rotate(-3deg);
-            transition: transform 0.2s ease;
-        }
-
-        .sticker:hover {
-            transform: rotate(0deg) scale(1.05);
-        }
-
-        /* Selected writing */
-        .recent-posts {
-            list-style: none;
-            margin-bottom: 2rem;
-        }
-
-        .recent-posts li {
-            padding: 0.9rem 0;
-            border-bottom: 1px solid #1f1f1f;
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            gap: 1.5rem;
-        }
-
-        .recent-posts li:first-child { padding-top: 0; }
-
-        .recent-posts li:last-child {
-            border-bottom: none;
-            padding-bottom: 0;
-        }
-
-        .recent-posts a {
-            font-family: 'Instrument Serif', Georgia, serif;
-            font-size: 1.35rem;
-            line-height: 1.3;
-        }
-
-        .recent-posts .post-date {
-            font-size: 0.8rem;
-            color: #888;
-            white-space: nowrap;
-            font-variant-numeric: tabular-nums;
-        }
-
-        .section-more {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1.5rem;
-            font-size: 0.9rem;
-        }
-
-        .section-more a { color: #a0a0a0; }
-        .section-more a:hover { color: #fff; }
-
-        /* Contact */
-        /* No border-bottom here: the footer now supplies the divider on every
-           page via .with-border, and two adjacent 1px rules read as a thick line. */
-        .contact {
-            padding: 5rem 0;
-            text-align: center;
-        }
-
-        .contact h2 {
-            font-family: 'Instrument Serif', Georgia, serif;
-            font-size: 3rem;
-            font-weight: 400;
-            margin: 0 0 1rem;
-            letter-spacing: -0.02em;
-            color: #fff;
-        }
-
-        .contact p {
-            color: #a0a0a0;
-            max-width: 480px;
-            margin: 0 auto;
-        }
-
-        /* Responsive - Homepage specific */
-        @media (max-width: 768px) {
-            .hero { padding: 3.5rem 0 3rem; }
-
-            .hero-intro {
-                align-items: flex-start;
-                gap: 1.15rem;
-            }
-
-            .hero-photo {
-                width: 72px;
-                height: 72px;
-            }
-
-            .hero h1 { font-size: 2.4rem; }
-            .hero-subtitle { font-size: 1.05rem; }
-
-            .latest-grid {
-                grid-template-columns: 1fr;
-                gap: 1.75rem;
-                padding: 2rem 0;
-            }
-
-            .latest-title { font-size: 1.25rem; }
-
-            .experience-list > li {
-                grid-template-columns: 1fr;
-                gap: 0.35rem;
-            }
-
-            .experience-skills {
-                gap: 0.3rem;
-            }
-
-            .project-row {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 0.35rem;
-            }
-
-            .contact h2 { font-size: 2rem; }
-
-            .recent-posts li {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 0.25rem;
-            }
-        }
+        /* Homepage-only: section spacing helpers. Shared Braun tokens live in styles.css. */
+        .home-section { padding: 48px 0; border-bottom: 1px solid rgba(3, 9, 17, 0.10); }
+        .home-section:last-of-type { border-bottom: none; }
     </style>
     <!-- seo:start (generated by scripts/update-seo.js) -->
     <link rel="canonical" href="https://skaronis.com/">
@@ -786,23 +309,46 @@
 <body>
     <div class="container">
         <!-- site-nav:start (generated by scripts/update-footer.js) -->
-        <nav class="site-nav" aria-label="Main">
-            <a href="/" class="site-nav-home" aria-current="page">Peter Skaronis</a>
-            <div class="site-nav-links">
-                <a href="/blog/">Blog</a>
-                <a href="/about">About</a>
-                <a href="/now">Now</a>
-                <a href="/library">Library</a>
-            </div>
-        </nav>
+        <aside class="site-sidebar" id="site-sidebar">
+            <a href="/" class="sidebar-profile site-nav-home">
+                <img class="sidebar-photo" src="/assets/Peter-Skaronis-Profile-Photo-Small-circle.webp" width="64" height="64" alt="Portrait of Peter Skaronis" decoding="async">
+                <span>
+                    <span class="sidebar-name">Peter Skaronis</span>
+                    <span class="sidebar-tagline">Founder &amp; CEO, Techimpossible. vCISO &amp; builder.</span>
+                </span>
+            </a>
+            <button type="button" class="sidebar-toggle" id="sidebar-toggle" aria-controls="site-sidebar" aria-expanded="false">Menu</button>
+            <nav class="site-nav" aria-label="Main">
+                <ul class="nav-primary">
+                    <li><a href="/" class="nav-link nav-current" aria-current="page"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5L12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.5z"/></svg><span>Home</span></a></li>
+                    <li><a href="/#projects" class="nav-link"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg><span>Projects</span></a></li>
+                    <li><a href="/blog/" class="nav-link"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h10a2 2 0 0 1 2 2v12H7a2 2 0 0 0-2 2V5z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg><span>Writing</span></a></li>
+                    <li><a href="/about" class="nav-link"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5.5 19.5c1.5-3.2 3.8-4.8 6.5-4.8s5 1.6 6.5 4.8"/></svg><span>About</span></a></li>
+                    <li><a href="/now" class="nav-link"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><span>Now</span></a></li>
+                    <li><a href="/library" class="nav-link"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h4v14H5zM10 5h4v14h-4zM15 5h4v14h-4z"/></svg><span>Library</span></a></li>
+                </ul>
+                <div class="nav-group">
+                    <p class="nav-group-label">Connect</p>
+                    <ul class="nav-secondary">
+                    <li><a href="https://blog.skaronis.com" class="nav-link" rel="noopener">Substack</a></li>
+                    <li><a href="https://x.com/peter_skaronis" class="nav-link" rel="noopener">X</a></li>
+                    <li><a href="https://www.linkedin.com/in/peterskaronis/" class="nav-link" rel="noopener">LinkedIn</a></li>
+                    <li><a href="https://unsplash.com/@skaronis" class="nav-link" rel="noopener">Unsplash</a></li>
+                    </ul>
+                </div>
+            </nav>
+            <a href="mailto:peter.skaronis@techimpossible.com" class="sidebar-cta">Say hello</a>
+        </aside>
+        <button type="button" class="sidebar-backdrop" id="sidebar-backdrop" aria-label="Close menu" hidden></button>
         <!-- site-nav:end -->
+
         <section class="hero">
             <div class="hero-intro">
                 <img
                     class="hero-photo"
                     src="assets/Peter-Skaronis-Profile-Photo-Small-circle.webp"
-                    width="88"
-                    height="88"
+                    width="80"
+                    height="80"
                     alt="Portrait of Peter Skaronis"
                     decoding="async"
                 >
@@ -811,6 +357,7 @@
             <p class="hero-subtitle">Founder &amp; CEO of Techimpossible Security Inc. in Vancouver, with 15+ years building security and compliance programs across the UK and Canada. vCISO for growing tech companies, Cybersecurity GRC instructor at Vancouver Community College, and builder of AI-native security tooling.</p>
             <nav class="hero-links" aria-label="Profiles">
                 <a href="https://techimpossible.com">Techimpossible</a>
+                <a href="https://monachus.co">Monachus</a>
                 <a href="https://blog.skaronis.com">Substack</a>
                 <a href="https://x.com/peter_skaronis">X</a>
                 <a href="https://www.linkedin.com/in/peterskaronis/">LinkedIn</a>
@@ -841,192 +388,157 @@
             </div>
         </section>
 
-        <div class="grid-section" id="experience">
-            <div class="section-label">Experience &amp; Credentials</div>
-            <div class="section-content">
-                <ul class="experience-list">
-                    <li>
-                        <span class="experience-dates">2020–Present</span>
-                        <div class="experience-body">
-                            <p class="experience-role"><span class="experience-title">Founder &amp; CEO</span>, <a class="experience-org" href="https://techimpossible.com" target="_blank" rel="noopener">Techimpossible Security Inc.</a></p>
-                            <p class="experience-detail">vCISO advisory, SOC 2, ISO 27001, ISO 42001, and security engineering for SMEs.</p>
-                            <ul class="experience-skills" aria-label="Skills">
-                                <li>SOC 2</li>
-                                <li>NIST 800-53</li>
-                                <li>ISO 27001</li>
-                                <li>CrowdStrike Falcon</li>
-                                <li>Solution Architecture</li>
-                                <li>Information Security</li>
-                                <li>Technical Leadership</li>
-                                <li>IT Strategy</li>
-                                <li>NIST</li>
-                                <li>Information Technology</li>
-                                <li>Technical Solution Design</li>
-                                <li>Solution Implementation</li>
-                                <li>Data Loss Prevention</li>
-                            </ul>
-                        </div>
-                    </li>
-                    <li>
-                        <span class="experience-dates">2025–Present</span>
-                        <div class="experience-body">
-                            <p class="experience-role"><span class="experience-title">Principal Cybersecurity Consultant</span>, <a class="experience-org" href="https://monachus.co" target="_blank" rel="noopener">Monachus Solutions</a></p>
-                            <p class="experience-detail">Outsourced CISO and multi-framework compliance (SOC 2, ISO 27001/42001, GDPR, HIPAA).</p>
-                            <ul class="experience-skills" aria-label="Skills">
-                                <li>Cybersecurity Strategy</li>
-                                <li>Compliance</li>
-                                <li>Governance, Risk &amp; Compliance (GRC)</li>
-                                <li>Risk Assessment</li>
-                                <li>Human Factors</li>
-                                <li>AI-assisted Workflows</li>
-                            </ul>
-                        </div>
-                    </li>
-                    <li>
-                        <span class="experience-dates">2024–Present</span>
-                        <div class="experience-body">
-                            <p class="experience-role"><span class="experience-title">Cybersecurity GRC Instructor</span>, <a class="experience-org" href="https://www.vcc.ca" target="_blank" rel="noopener">Vancouver Community College</a></p>
-                            <p class="experience-detail">Teaching governance, risk, and compliance.</p>
-                        </div>
-                    </li>
-                    <li>
-                        <span class="experience-dates">2021–2025</span>
-                        <div class="experience-body">
-                            <p class="experience-role"><span class="experience-title">vCISO</span>, <a class="experience-org" href="https://kobalt.io" target="_blank" rel="noopener">Kobalt.io</a></p>
-                            <p class="experience-detail">Built and ran information security programs for SMBs.</p>
-                            <ul class="experience-skills" aria-label="Skills">
-                                <li>Cybersecurity</li>
-                                <li>SOC 2</li>
-                                <li>ISO 27001</li>
-                                <li>ISO 42001</li>
-                                <li>NIST 800-53</li>
-                                <li>CISO</li>
-                                <li>CIS</li>
-                                <li>Vulnerability Management</li>
-                                <li>Information Security</li>
-                                <li>Risk Management</li>
-                                <li>Vanta</li>
-                            </ul>
-                        </div>
-                    </li>
-                    <li>
-                        <span class="experience-dates">2017–2024</span>
-                        <div class="experience-body">
-                            <p class="experience-role"><span class="experience-title">Enterprise Security Consulting</span> (UK &amp; Canada)</p>
-                            <p class="experience-detail"><a class="experience-org" href="https://www.td.com" target="_blank" rel="noopener">TD</a> (GCP/MITRE ATT&amp;CK monitoring), <a class="experience-org" href="https://www.jaguarlandrover.com" target="_blank" rel="noopener">Jaguar Land Rover</a> (Microsoft Purview DLP), <a class="experience-org" href="https://www.royallondon.com" target="_blank" rel="noopener">Royal London</a> (CrowdStrike/architecture), <a class="experience-org" href="https://www.tesco.com" target="_blank" rel="noopener">Tesco</a> (DLP/CASB automation), and <a class="experience-org" href="https://www.gentingcasinos.co.uk" target="_blank" rel="noopener">Genting Casinos UK</a> (SIEM/ISO 27002).</p>
-                            <ul class="experience-skills" aria-label="Skills">
-                                <li>Azure Sentinel</li>
-                                <li>Google Cloud Platform (GCP)</li>
-                                <li>Splunk</li>
-                                <li>Microsoft Purview</li>
-                                <li>DLP</li>
-                                <li>CrowdStrike Falcon</li>
-                                <li>Solution Architecture</li>
-                                <li>NIST 800-53</li>
-                                <li>ISO 27001</li>
-                                <li>Data Loss Prevention</li>
-                            </ul>
-                        </div>
-                    </li>
-                    <li>
-                        <span class="experience-dates">Speaking &amp; study</span>
-                        <div class="experience-body">
-                            <p class="experience-role"><span class="experience-title">Speaking, Research &amp; Education</span></p>
-                            <p class="experience-detail">BSides Vancouver 2025 speaker (<em>Beyond Algorithms: Human Reasoning in Cybersecurity Compliance</em>), <a class="experience-org" href="https://xrsi.org" target="_blank" rel="noopener">XRSI</a> Research Assistant (2023–Present), BSc Computer Science (<a class="experience-org" href="https://www.sunderland.ac.uk" target="_blank" rel="noopener">University of Sunderland</a>).</p>
-                        </div>
-                    </li>
-                </ul>
+        <section class="companies-section" id="companies" aria-labelledby="companies-title">
+            <div class="section-header">
+                <h2 id="companies-title" class="section-title">Companies</h2>
             </div>
-        </div>
+            <div class="company-grid">
+                <a class="company-card" href="https://techimpossible.com" rel="noopener">
+                    <p class="company-card-meta">Consultancy · Vancouver</p>
+                    <h3 class="company-card-title">Techimpossible <span class="link-arrow" aria-hidden="true">↗</span></h3>
+                    <p class="company-card-desc">Cybersecurity and compliance for growing companies — SOC 2, ISO 27001, ISO 42001, HIPAA, and fractional CISO leadership.</p>
+                </a>
+                <a class="company-card" href="https://monachus.co" rel="noopener">
+                    <p class="company-card-meta">Advisory · Multi-framework</p>
+                    <h3 class="company-card-title">Monachus <span class="link-arrow" aria-hidden="true">↗</span></h3>
+                    <p class="company-card-desc">Outsourced CISO and multi-framework compliance across SOC 2, ISO 27001/42001, GDPR, and HIPAA.</p>
+                </a>
+            </div>
+        </section>
 
-        <div class="grid-section" id="projects">
-            <div class="section-label">Selected Projects</div>
-            <div class="section-content">
+        <section class="home-section" id="projects" aria-labelledby="projects-title">
+            <div class="section-header">
+                <h2 id="projects-title" class="section-title">Selected Projects</h2>
+                <a class="view-all" href="#more-projects">View all</a>
+            </div>
 <!-- projects:start (generated by scripts/update-seo.js from site.json) -->
-                <ul class="project-list">
+                <ul class="case-list">
                     <li>
-                        <div class="project-row">
-                            <span class="project-title">Running a Multi-Agent Security Company</span>
-                            <span class="project-writeup is-pending">Write-up on Substack</span>
-                        </div>
-                        <p class="project-desc">How Techimpossible uses autonomous agents across engineering, ops, compliance, and delivery.</p>
+                        <article class="case-card">
+                        <p class="case-card-meta">Case study · Techimpossible</p>
+                            <h3 class="case-card-title">Running a Multi-Agent Security Company<span class="link-arrow" aria-hidden="true">↗</span></h3>
+                        <p class="case-card-desc">How Techimpossible uses autonomous agents across engineering, ops, compliance, and delivery.</p>
+                            <div class="case-card-footer">
+                                <span class="project-writeup is-pending">Write-up on Substack</span>
+                            </div>
+                        </article>
                     </li>
                     <li>
-                        <div class="project-row">
-                            <span class="project-title">BSides Vancouver 2025: Beyond Algorithms</span>
-                            <span class="project-writeup is-pending">Write-up on Substack</span>
-                        </div>
-                        <p class="project-desc">Why human reasoning and agency must come before AI automation in compliance.</p>
+                        <article class="case-card">
+                        <p class="case-card-meta">Talk · BSides Vancouver</p>
+                            <h3 class="case-card-title">BSides Vancouver 2025: Beyond Algorithms<span class="link-arrow" aria-hidden="true">↗</span></h3>
+                        <p class="case-card-desc">Why human reasoning and agency must come before AI automation in compliance.</p>
+                            <div class="case-card-footer">
+                                <span class="project-writeup is-pending">Write-up on Substack</span>
+                            </div>
+                        </article>
                     </li>
                     <li>
-                        <div class="project-row">
-                            <a href="https://homeopathylibrary.com/" class="project-title">Homeopathy Library</a>
-                            <span class="project-writeup is-pending">Write-up on Substack</span>
-                        </div>
-                        <p class="project-desc">Open-access historical archive with a Cloudflare Workers search engine.</p>
+                        <article class="case-card">
+                        <p class="case-card-meta">Reference library</p>
+                            <a href="https://homeopathylibrary.com/" class="case-card-title">Homeopathy Library<span class="link-arrow" aria-hidden="true">↗</span></a>
+                        <p class="case-card-desc">Open-access historical archive with a Cloudflare Workers search engine.</p>
+                            <div class="case-card-footer">
+                                <span class="project-writeup is-pending">Write-up on Substack</span>
+                            </div>
+                        </article>
                     </li>
                 </ul>
                 <!-- projects:end -->
-            </div>
-        </div>
+        </section>
 
-        <div class="grid-section" id="more-projects">
-            <div class="section-label">More</div>
-            <div class="section-content">
+        <section class="home-section" id="more-projects" aria-labelledby="more-projects-title">
+            <div class="section-header">
+                <h2 id="more-projects-title" class="section-title">More Projects</h2>
+            </div>
 <!-- more-projects:start (generated by scripts/update-seo.js from site.json) -->
-                <ul class="link-list">
+                <ul class="side-grid">
                     <li>
-                        <a href="https://lifelens.skaronis.com">LifeLens</a>
-                        <span class="meta">Life Reflection</span>
+                        <a href="https://lifelens.skaronis.com/" class="side-card">
+                            <p class="side-card-meta">Life Reflection</p>
+                            <span class="side-card-title">LifeLens<span class="link-arrow" aria-hidden="true">↗</span></span>
+                            <p class="side-card-desc">A life reflection and planning tool built around the observation that a life is roughly four thousand weeks. Privacy-first: everything stays in your browser.</p>
+                        </a>
                     </li>
                     <li>
-                        <a href="https://thinklens.pages.dev/">ThinkLens</a>
-                        <span class="meta">AI Tool</span>
+                        <a href="https://thinklens.pages.dev/" class="side-card">
+                            <p class="side-card-meta">AI Tool</p>
+                            <span class="side-card-title">ThinkLens<span class="link-arrow" aria-hidden="true">↗</span></span>
+                            <p class="side-card-desc">A thinking tool that applies structured mental models to a decision you are actually facing.</p>
+                        </a>
                     </li>
                     <li>
-                        <a href="https://cybersecuritybasics.ca/">Cybersecurity Basics</a>
-                        <span class="meta">Free Course</span>
+                        <a href="https://cybersecuritybasics.ca/" class="side-card">
+                            <p class="side-card-meta">Free Course</p>
+                            <span class="side-card-title">Cybersecurity Basics<span class="link-arrow" aria-hidden="true">↗</span></span>
+                            <p class="side-card-desc">A free interactive assessment and course teaching cybersecurity fundamentals to people who are not security professionals.</p>
+                        </a>
                     </li>
                     <li>
-                        <a href="https://skaronis.com/claude-skills">Claude Skills</a>
-                        <span class="meta">AI Skills Library</span>
+                        <a href="https://skaronis.com/claude-skills" class="side-card">
+                            <p class="side-card-meta">AI Skills Library</p>
+                            <span class="side-card-title">Claude Skills<span class="link-arrow" aria-hidden="true">↗</span></span>
+                            <p class="side-card-desc">An open library of Claude Code skills, including a security posture check and the Techimpossible security advisory format.</p>
+                        </a>
                     </li>
                     <li>
-                        <a href="https://skaronis.com/veridis-quo">Veridis Quo</a>
-                        <span class="meta">Game</span>
+                        <a href="https://skaronis.com/veridis-quo" class="side-card">
+                            <p class="side-card-meta">Game</p>
+                            <span class="side-card-title">Veridis Quo<span class="link-arrow" aria-hidden="true">↗</span></span>
+                            <p class="side-card-desc">A retro arcade game — a neon odyssey, built for the pleasure of building it.</p>
+                        </a>
                     </li>
                     <li>
-                        <a href="https://skaronis.com/mazo">33 Σκαλιά (33 Steps)</a>
-                        <span class="meta">Tribute</span>
+                        <a href="https://skaronis.com/mazo" class="side-card">
+                            <p class="side-card-meta">Tribute</p>
+                            <span class="side-card-title">33 Σκαλιά (33 Steps)<span class="link-arrow" aria-hidden="true">↗</span></span>
+                            <p class="side-card-desc">A fan tribute to Giorgos Mazonakis, 1972 to 2026: a climb through 33 of his songs as oil paintings, from the dark to the light.</p>
+                        </a>
                     </li>
                     <li>
-                        <a href="https://refinement.techimpossible.com/">GRC Refinement</a>
-                        <span class="meta">Game</span>
+                        <a href="https://refinement.techimpossible.com/" class="side-card">
+                            <p class="side-card-meta">Game</p>
+                            <span class="side-card-title">GRC Refinement<span class="link-arrow" aria-hidden="true">↗</span></span>
+                            <p class="side-card-desc">A game that teaches governance, risk and compliance estimation by making you do it.</p>
+                        </a>
                     </li>
                     <li>
-                        <a href="https://skaronis.com/cyber">Life of a Cybersecurity Consultant</a>
-                        <span class="meta">Game</span>
+                        <a href="https://skaronis.com/cyber" class="side-card">
+                            <p class="side-card-meta">Game</p>
+                            <span class="side-card-title">Life of a Cybersecurity Consultant<span class="link-arrow" aria-hidden="true">↗</span></span>
+                            <p class="side-card-desc">A narrative game about the actual day-to-day of consulting in security.</p>
+                        </a>
                     </li>
                     <li>
-                        <a href="https://skaronis.com/awareness">Digital Awareness</a>
-                        <span class="meta">Privacy Demo</span>
+                        <a href="https://skaronis.com/awareness" class="side-card">
+                            <p class="side-card-meta">Privacy Demo</p>
+                            <span class="side-card-title">Digital Awareness<span class="link-arrow" aria-hidden="true">↗</span></span>
+                            <p class="side-card-desc">A live demonstration of what a website can infer about you before you have typed anything.</p>
+                        </a>
                     </li>
                     <li>
-                        <a href="https://skaronis.com/autofill">Autofill Security</a>
-                        <span class="meta">Security Demo</span>
+                        <a href="https://skaronis.com/autofill" class="side-card">
+                            <p class="side-card-meta">Security Demo</p>
+                            <span class="side-card-title">Autofill Security<span class="link-arrow" aria-hidden="true">↗</span></span>
+                            <p class="side-card-desc">Shows how hidden form fields can harvest far more than the data you thought you were giving away.</p>
+                        </a>
                     </li>
                     <li>
-                        <a href="https://unsplash.com/@skaronis">Photography</a>
-                        <span class="meta">Unsplash</span>
+                        <a href="https://unsplash.com/@skaronis" class="side-card">
+                            <p class="side-card-meta">Unsplash</p>
+                            <span class="side-card-title">Photography<span class="link-arrow" aria-hidden="true">↗</span></span>
+                            <p class="side-card-desc">Landscape photography, released free on Unsplash.</p>
+                        </a>
                     </li>
                 </ul>
                 <!-- more-projects:end -->
-            </div>
-        </div>
+        </section>
 
-        <div class="grid-section" id="writing">
-            <div class="section-label">Selected Writing</div>
-            <div class="section-content">
+        <section class="home-section" id="writing" aria-labelledby="writing-title">
+            <div class="section-header">
+                <h2 id="writing-title" class="section-title">Selected Writing</h2>
+                <a class="view-all" href="/archive">View all</a>
+            </div>
                 <!-- recent-posts:start (generated by scripts/update-posts.js) -->
                 <ul class="recent-posts">
                     <li>
@@ -1056,39 +568,27 @@
                     <a href="https://blog.skaronis.com">Substack</a>
                     <a href="https://notes.techimpossible.com">Cybersecurity Notes</a>
                 </div>
-            </div>
-        </div>
+        </section>
 
-        <div class="grid-section" id="reading">
-            <div class="section-label">Reading</div>
-            <div class="section-content">
-                <ul class="link-list">
-                    <li>
-                        <a href="/library">Library</a>
-                        <span class="meta">Books</span>
-                    </li>
-                    <li>
-                        <a href="/notes">Notes</a>
-                        <span class="meta">Excerpts</span>
-                    </li>
-                    <li>
-                        <a href="/quotes">Quotes</a>
-                        <span class="meta">Inspiration</span>
-                    </li>
-                </ul>
+        <section class="home-section" id="reading" aria-labelledby="reading-title">
+            <div class="section-header">
+                <h2 id="reading-title" class="section-title">Reading</h2>
             </div>
-        </div>
-
-        <div class="grid-section" id="company">
-            <div class="section-label">Company</div>
-            <div class="section-content">
-                <div class="company-header">
-                    <img src="assets/techimpossible-logo.jpg" alt="Techimpossible" class="sticker">
-                    <h3><a href="https://techimpossible.com">Techimpossible</a></h3>
-                </div>
-                <p>My consultancy. SOC 2, ISO 27001, ISO 42001, HIPAA. Risk management and security strategy for growing companies.</p>
-            </div>
-        </div>
+            <ul class="link-list">
+                <li>
+                    <a href="/library">Library</a>
+                    <span class="meta">Books</span>
+                </li>
+                <li>
+                    <a href="/notes">Notes</a>
+                    <span class="meta">Excerpts</span>
+                </li>
+                <li>
+                    <a href="/quotes">Quotes</a>
+                    <span class="meta">Inspiration</span>
+                </li>
+            </ul>
+        </section>
 
         <section class="contact">
             <h2>Say hello.</h2>
@@ -1099,11 +599,11 @@
         <footer class="with-border">
             <div class="footer-links">
                 <a href="/">Home</a>
-                <a href="/blog/">Blog</a>
+                <a href="/blog/">Writing</a>
                 <a href="/about">About</a>
                 <a href="/now">Now</a>
                 <a href="/library">Library</a>
-                <a href="https://x.com/peter_skaronis">Twitter</a>
+                <a href="https://x.com/peter_skaronis">X</a>
                 <a href="https://www.linkedin.com/in/peterskaronis/">LinkedIn</a>
             </div>
             <p class="copyright">Made in Vancouver 🇨🇦</p>
@@ -1113,8 +613,7 @@
 
     <script>
     (function() {
-        // Weeks lived (Burkeman framing)
-        const birthDate = new Date(1982, 9, 14); // October 14, 1982
+        const birthDate = new Date(1982, 9, 14);
         const now = new Date();
         const msPerWeek = 7 * 24 * 60 * 60 * 1000;
         const weeksLived = Math.floor((now - birthDate) / msPerWeek);
@@ -1122,7 +621,6 @@
             '<a href="https://lifelens.skaronis.com" title="LifeLens — Life Reflection & Planning">' +
             weeksLived.toLocaleString() + ' weeks lived</a>';
 
-        // Daily quote
         fetch('quotes.json')
             .then(r => r.json())
             .then(quotes => {
@@ -1133,9 +631,9 @@
                     '"' + quote.quote + '"<div class="author">— ' + quote.author + '</div>';
             })
             .catch(() => {});
-
     })();
     </script>
     <script src="scripts/share-selection.js"></script>
+    <script src="/scripts/site-shell.js"></script>
 </body>
 </html>

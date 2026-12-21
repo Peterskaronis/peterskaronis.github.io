@@ -24,18 +24,18 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <style>
         .skill-count {
             font-size: 0.9rem;
-            color: #909090;
+            color: rgba(3, 9, 17, 0.55);
             margin-top: 0.5rem;
         }
 
         .filters {
             padding: 2rem 0;
-            border-bottom: 1px solid #222;
+            border-bottom: 1px solid rgba(3, 9, 17, 0.10);
         }
 
         .filter-buttons {
@@ -47,23 +47,23 @@
         .skill-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 1.5rem;
+            gap: 1rem;
             padding: 3rem 0;
-            border-bottom: 1px solid #333;
+            border-bottom: 1px solid rgba(3, 9, 17, 0.10);
         }
 
         .skill-card {
-            border: 1px solid #222;
-            border-radius: 4px;
-            padding: 1.5rem;
-            transition: border-color 0.2s, transform 0.2s;
+            background: rgba(3, 9, 17, 0.04);
+            border: 1px solid transparent;
+            border-radius: 12px;
+            padding: 1.25rem 1.35rem;
+            transition: border-color 0.15s ease, opacity 0.15s ease;
             display: flex;
             flex-direction: column;
         }
 
         .skill-card:hover {
-            border-color: #444;
-            transform: translateY(-2px);
+            border-color: rgba(3, 9, 17, 0.10);
         }
 
         .skill-card.hidden {
@@ -79,12 +79,12 @@
         }
 
         .skill-category.ai-agents { color: #c45c3e; }
-        .skill-category.development { color: #8bc66a; }
-        .skill-category.tools { color: #6aa8d6; }
-        .skill-category.security { color: #d66a9a; }
-        .skill-category.writing { color: #99eeff; }
-        .skill-category.workflow { color: #b89aff; }
-        .skill-category.lifestyle { color: #e8a86d; }
+        .skill-category.development { color: #3d7a3a; }
+        .skill-category.tools { color: #2f6a9a; }
+        .skill-category.security { color: #a85a7a; }
+        .skill-category.writing { color: #2a7a8a; }
+        .skill-category.workflow { color: #6a4a9a; }
+        .skill-category.lifestyle { color: #a86a3d; }
 
         .skill-tags {
             display: flex;
@@ -97,18 +97,18 @@
             font-size: 0.65rem;
             font-weight: 500;
             padding: 0.2rem 0.5rem;
-            border-radius: 2px;
+            border-radius: 999px;
             letter-spacing: 0.03em;
         }
 
         .skill-platform.claude-code {
-            background: rgba(139, 198, 106, 0.12);
-            color: #8bc66a;
+            background: rgba(61, 122, 58, 0.12);
+            color: #3d7a3a;
         }
 
         .skill-platform.claude-web {
-            background: rgba(153, 238, 255, 0.12);
-            color: #99eeff;
+            background: rgba(42, 122, 138, 0.12);
+            color: #2a7a8a;
         }
 
         .filter-row {
@@ -127,24 +127,25 @@
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.08em;
-            color: #606060;
+            color: rgba(3, 9, 17, 0.55);
             min-width: 70px;
             flex-shrink: 0;
         }
 
         .skill-name {
-            font-family: 'Instrument Serif', Georgia, serif;
-            font-size: 1.3rem;
-            font-weight: 400;
-            color: #fff;
+            font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: rgba(3, 9, 17, 0.92);
             line-height: 1.3;
+            letter-spacing: -0.015em;
             margin-bottom: 0.5rem;
         }
 
         .skill-description {
-            font-size: 0.85rem;
-            color: #909090;
-            line-height: 1.5;
+            font-size: 0.9rem;
+            color: rgba(3, 9, 17, 0.70);
+            line-height: 1.55;
             flex: 1;
             margin-bottom: 1.25rem;
         }
@@ -155,14 +156,14 @@
 
         .skill-btn {
             flex: 1;
-            padding: 0.5rem 0.75rem;
+            padding: 0.55rem 0.75rem;
             font-size: 0.8rem;
-            font-family: 'Inter', -apple-system, sans-serif;
+            font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
             font-weight: 500;
-            border: 1px solid #333;
-            border-radius: 2px;
+            border: 1px solid rgba(3, 9, 17, 0.10);
+            border-radius: 999px;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: all 0.15s;
             text-align: center;
             text-decoration: none;
         }
@@ -172,36 +173,35 @@
         }
 
         .btn-download {
-            background: transparent;
-            color: #a0a0a0;
+            background: #fff;
+            color: rgba(3, 9, 17, 0.70);
         }
 
         .btn-download:hover {
-            background: #1a1a1a;
-            border-color: #555;
-            color: #fff;
+            border-color: rgba(3, 9, 17, 0.20);
+            color: rgba(3, 9, 17, 0.92);
         }
 
         .install-note {
             padding: 2rem 0 0;
-            font-size: 0.85rem;
-            color: #707070;
-            line-height: 1.6;
+            font-size: 0.9rem;
+            color: rgba(3, 9, 17, 0.70);
+            line-height: 1.65;
         }
 
         .install-note code {
             font-family: 'Monaco', 'Menlo', monospace;
             font-size: 0.8rem;
-            background: #1a1a1a;
+            background: rgba(3, 9, 17, 0.04);
             padding: 0.2rem 0.4rem;
-            border-radius: 3px;
-            color: #a0a0a0;
+            border-radius: 4px;
+            color: rgba(3, 9, 17, 0.92);
         }
 
         @media (max-width: 768px) {
             .skill-grid {
                 grid-template-columns: 1fr;
-                gap: 1rem;
+                gap: 0.85rem;
             }
         }
     </style>
@@ -258,15 +258,37 @@
 <body>
     <div class="container-wide">
         <!-- site-nav:start (generated by scripts/update-footer.js) -->
-        <nav class="site-nav" aria-label="Main">
-            <a href="/" class="site-nav-home">Peter Skaronis</a>
-            <div class="site-nav-links">
-                <a href="/blog/">Blog</a>
-                <a href="/about">About</a>
-                <a href="/now">Now</a>
-                <a href="/library">Library</a>
-            </div>
-        </nav>
+        <aside class="site-sidebar" id="site-sidebar">
+            <a href="/" class="sidebar-profile site-nav-home">
+                <img class="sidebar-photo" src="/assets/Peter-Skaronis-Profile-Photo-Small-circle.webp" width="64" height="64" alt="Portrait of Peter Skaronis" decoding="async">
+                <span>
+                    <span class="sidebar-name">Peter Skaronis</span>
+                    <span class="sidebar-tagline">Founder &amp; CEO, Techimpossible. vCISO &amp; builder.</span>
+                </span>
+            </a>
+            <button type="button" class="sidebar-toggle" id="sidebar-toggle" aria-controls="site-sidebar" aria-expanded="false">Menu</button>
+            <nav class="site-nav" aria-label="Main">
+                <ul class="nav-primary">
+                    <li><a href="/" class="nav-link"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5L12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.5z"/></svg><span>Home</span></a></li>
+                    <li><a href="/#projects" class="nav-link"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg><span>Projects</span></a></li>
+                    <li><a href="/blog/" class="nav-link"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h10a2 2 0 0 1 2 2v12H7a2 2 0 0 0-2 2V5z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg><span>Writing</span></a></li>
+                    <li><a href="/about" class="nav-link"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5.5 19.5c1.5-3.2 3.8-4.8 6.5-4.8s5 1.6 6.5 4.8"/></svg><span>About</span></a></li>
+                    <li><a href="/now" class="nav-link"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><span>Now</span></a></li>
+                    <li><a href="/library" class="nav-link"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h4v14H5zM10 5h4v14h-4zM15 5h4v14h-4z"/></svg><span>Library</span></a></li>
+                </ul>
+                <div class="nav-group">
+                    <p class="nav-group-label">Connect</p>
+                    <ul class="nav-secondary">
+                    <li><a href="https://blog.skaronis.com" class="nav-link" rel="noopener">Substack</a></li>
+                    <li><a href="https://x.com/peter_skaronis" class="nav-link" rel="noopener">X</a></li>
+                    <li><a href="https://www.linkedin.com/in/peterskaronis/" class="nav-link" rel="noopener">LinkedIn</a></li>
+                    <li><a href="https://unsplash.com/@skaronis" class="nav-link" rel="noopener">Unsplash</a></li>
+                    </ul>
+                </div>
+            </nav>
+            <a href="mailto:peter.skaronis@techimpossible.com" class="sidebar-cta">Say hello</a>
+        </aside>
+        <button type="button" class="sidebar-backdrop" id="sidebar-backdrop" aria-label="Close menu" hidden></button>
         <!-- site-nav:end -->
         <header>
             <a href="/" class="back-link">&larr; Back home</a>
@@ -293,18 +315,18 @@
         <div class="skill-grid" id="skill-grid"></div>
 
         <div class="install-note">
-            <strong style="color: #a0a0a0;">How to install:</strong> Download or copy a skill, then place it at <code>.claude/skills/skill-name/SKILL.md</code> in your project. Claude Code will automatically detect and use it.
+            <strong style="color: rgba(3, 9, 17, 0.70);">How to install:</strong> Download or copy a skill, then place it at <code>.claude/skills/skill-name/SKILL.md</code> in your project. Claude Code will automatically detect and use it.
         </div>
 
         <!-- site-footer:start (generated by scripts/update-footer.js) -->
         <footer class="with-border">
             <div class="footer-links">
                 <a href="/">Home</a>
-                <a href="/blog/">Blog</a>
+                <a href="/blog/">Writing</a>
                 <a href="/about">About</a>
                 <a href="/now">Now</a>
                 <a href="/library">Library</a>
-                <a href="https://x.com/peter_skaronis">Twitter</a>
+                <a href="https://x.com/peter_skaronis">X</a>
                 <a href="https://www.linkedin.com/in/peterskaronis/">LinkedIn</a>
             </div>
             <p class="copyright">Made in Vancouver 🇨🇦</p>
@@ -420,5 +442,6 @@
     })();
     </script>
     <script src="scripts/share-selection.js"></script>
+    <script src="/scripts/site-shell.js"></script>
 </body>
 </html>

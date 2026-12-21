@@ -8,7 +8,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <style>
         .page-intro {
@@ -19,7 +19,7 @@
         .warning-banner {
             background: rgba(139, 198, 106, 0.1);
             border: 1px solid #8bc66a;
-            border-radius: 8px;
+            border-radius: 12px;
             padding: 1.25rem 1.5rem;
             margin-bottom: 2rem;
         }
@@ -32,14 +32,14 @@
 
         .warning-banner p {
             font-size: 0.9rem;
-            color: #b0b0b0;
+            color: rgba(3, 9, 17, 0.70);
             margin: 0;
         }
 
         .progress-bar {
             width: 100%;
             height: 4px;
-            background: #222;
+            background: rgba(3, 9, 17, 0.08);
             border-radius: 2px;
             overflow: hidden;
             margin-bottom: 0.5rem;
@@ -55,7 +55,7 @@
         .scan-status {
             text-align: center;
             font-size: 0.85rem;
-            color: #666;
+            color: rgba(3, 9, 17, 0.55);
             margin-bottom: 2rem;
         }
 
@@ -67,9 +67,9 @@
         }
 
         .card {
-            background: #111;
-            border: 1px solid #222;
-            border-radius: 8px;
+            background: rgba(3, 9, 17, 0.04);
+            border: 1px solid rgba(3, 9, 17, 0.10);
+            border-radius: 12px;
             padding: 1.5rem;
             border-left: 3px solid #8bc66a;
         }
@@ -83,9 +83,11 @@
         }
 
         .card h2 {
-            font-family: 'Instrument Serif', Georgia, serif;
-            font-size: 1.25rem;
-            font-weight: 400;
+            font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            letter-spacing: -0.015em;
+            color: rgba(3, 9, 17, 0.92);
             margin-bottom: 1rem;
             display: flex;
             align-items: center;
@@ -101,7 +103,7 @@
             justify-content: space-between;
             align-items: flex-start;
             padding: 0.5rem 0;
-            border-bottom: 1px solid #1a1a1a;
+            border-bottom: 1px solid rgba(3, 9, 17, 0.08);
         }
 
         .data-row:last-child {
@@ -110,7 +112,7 @@
 
         .data-label {
             font-size: 0.85rem;
-            color: #888;
+            color: rgba(3, 9, 17, 0.55);
         }
 
         .data-value {
@@ -131,7 +133,7 @@
         }
 
         .loading {
-            color: #666;
+            color: rgba(3, 9, 17, 0.55);
             animation: pulse 1.5s infinite;
         }
 
@@ -164,10 +166,10 @@
         }
 
         .extension-tag {
-            background: #1a1a1a;
-            border: 1px solid #333;
+            background: #fffffe;
+            border: 1px solid rgba(3, 9, 17, 0.10);
             padding: 0.2rem 0.5rem;
-            border-radius: 4px;
+            border-radius: 8px;
             font-size: 0.7rem;
             font-family: 'SF Mono', Monaco, Consolas, monospace;
         }
@@ -182,12 +184,12 @@
             font-size: 0.7rem;
             max-height: 80px;
             overflow-y: auto;
-            background: #0a0a0a;
+            background: rgba(3, 9, 17, 0.03);
             padding: 0.5rem;
-            border-radius: 4px;
-            border: 1px solid #222;
+            border-radius: 8px;
+            border: 1px solid rgba(3, 9, 17, 0.10);
             margin-top: 0.5rem;
-            color: #888;
+            color: rgba(3, 9, 17, 0.55);
         }
 
         .social-grid {
@@ -202,10 +204,10 @@
             align-items: center;
             gap: 0.4rem;
             padding: 0.3rem 0.5rem;
-            background: #1a1a1a;
-            border-radius: 4px;
+            background: #fffffe;
+            border-radius: 8px;
             font-size: 0.75rem;
-            border: 1px solid #222;
+            border: 1px solid rgba(3, 9, 17, 0.10);
         }
 
         .fingerprint-card {
@@ -216,26 +218,26 @@
             font-family: 'SF Mono', Monaco, Consolas, monospace;
             font-size: 0.65rem;
             word-break: break-all;
-            background: #0a0a0a;
+            background: rgba(3, 9, 17, 0.03);
             padding: 0.75rem;
-            border-radius: 4px;
+            border-radius: 8px;
             margin-top: 0.75rem;
-            border: 1px solid #222;
+            border: 1px solid rgba(3, 9, 17, 0.10);
             color: #8bc66a;
         }
 
         .threat-intel {
             margin-top: 1rem;
             padding-top: 0.75rem;
-            border-top: 1px dashed #222;
+            border-top: 1px dashed rgba(3, 9, 17, 0.15);
         }
 
         .threat-toggle {
             background: none;
-            border: 1px solid #333;
-            color: #888;
+            border: 1px solid rgba(3, 9, 17, 0.10);
+            color: rgba(3, 9, 17, 0.55);
             padding: 0.3rem 0.6rem;
-            border-radius: 4px;
+            border-radius: 8px;
             font-size: 0.7rem;
             cursor: pointer;
             display: flex;
@@ -263,7 +265,7 @@
             margin-top: 0.75rem;
             font-size: 0.8rem;
             line-height: 1.5;
-            color: #888;
+            color: rgba(3, 9, 17, 0.55);
         }
 
         .threat-content.visible {
@@ -313,7 +315,7 @@
         .storage-section h4 {
             font-size: 0.8rem;
             margin-bottom: 0.4rem;
-            color: #888;
+            color: rgba(3, 9, 17, 0.55);
             display: flex;
             align-items: center;
             gap: 0.4rem;
@@ -321,16 +323,16 @@
 
         .storage-section .count {
             background: #8bc66a;
-            color: #000;
+            color: #0a0a0a;
             padding: 0.1rem 0.3rem;
             border-radius: 3px;
             font-size: 0.65rem;
         }
 
         .storage-list {
-            background: #0a0a0a;
-            border: 1px solid #222;
-            border-radius: 4px;
+            background: rgba(3, 9, 17, 0.03);
+            border: 1px solid rgba(3, 9, 17, 0.10);
+            border-radius: 8px;
             max-height: 120px;
             overflow-y: auto;
             font-size: 0.7rem;
@@ -338,7 +340,7 @@
 
         .storage-item {
             padding: 0.4rem 0.6rem;
-            border-bottom: 1px solid #1a1a1a;
+            border-bottom: 1px solid rgba(3, 9, 17, 0.08);
         }
 
         .storage-item:last-child {
@@ -353,7 +355,7 @@
         }
 
         .storage-value {
-            color: #666;
+            color: rgba(3, 9, 17, 0.55);
             font-family: 'SF Mono', Monaco, Consolas, monospace;
             word-break: break-all;
             max-height: 40px;
@@ -382,7 +384,7 @@
         .storage-empty {
             padding: 0.6rem;
             text-align: center;
-            color: #555;
+            color: rgba(3, 9, 17, 0.45);
             font-style: italic;
         }
 
@@ -395,7 +397,7 @@
             font-weight: 500;
             text-decoration: none;
             border: none;
-            border-radius: 4px;
+            border-radius: 8px;
             cursor: pointer;
             transition: opacity 0.2s;
         }
@@ -412,10 +414,10 @@
         .disclaimer {
             text-align: center;
             font-size: 0.85rem;
-            color: #666;
+            color: rgba(3, 9, 17, 0.55);
             margin-top: 2rem;
             padding-top: 2rem;
-            border-top: 1px solid #222;
+            border-top: 1px solid rgba(3, 9, 17, 0.10);
         }
 
         @media (max-width: 768px) {
@@ -508,15 +510,37 @@
 <body>
     <div class="container">
         <!-- site-nav:start (generated by scripts/update-footer.js) -->
-        <nav class="site-nav" aria-label="Main">
-            <a href="/" class="site-nav-home">Peter Skaronis</a>
-            <div class="site-nav-links">
-                <a href="/blog/">Blog</a>
-                <a href="/about">About</a>
-                <a href="/now">Now</a>
-                <a href="/library">Library</a>
-            </div>
-        </nav>
+        <aside class="site-sidebar" id="site-sidebar">
+            <a href="/" class="sidebar-profile site-nav-home">
+                <img class="sidebar-photo" src="/assets/Peter-Skaronis-Profile-Photo-Small-circle.webp" width="64" height="64" alt="Portrait of Peter Skaronis" decoding="async">
+                <span>
+                    <span class="sidebar-name">Peter Skaronis</span>
+                    <span class="sidebar-tagline">Founder &amp; CEO, Techimpossible. vCISO &amp; builder.</span>
+                </span>
+            </a>
+            <button type="button" class="sidebar-toggle" id="sidebar-toggle" aria-controls="site-sidebar" aria-expanded="false">Menu</button>
+            <nav class="site-nav" aria-label="Main">
+                <ul class="nav-primary">
+                    <li><a href="/" class="nav-link"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5L12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.5z"/></svg><span>Home</span></a></li>
+                    <li><a href="/#projects" class="nav-link"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg><span>Projects</span></a></li>
+                    <li><a href="/blog/" class="nav-link"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h10a2 2 0 0 1 2 2v12H7a2 2 0 0 0-2 2V5z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg><span>Writing</span></a></li>
+                    <li><a href="/about" class="nav-link"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5.5 19.5c1.5-3.2 3.8-4.8 6.5-4.8s5 1.6 6.5 4.8"/></svg><span>About</span></a></li>
+                    <li><a href="/now" class="nav-link"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><span>Now</span></a></li>
+                    <li><a href="/library" class="nav-link"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h4v14H5zM10 5h4v14h-4zM15 5h4v14h-4z"/></svg><span>Library</span></a></li>
+                </ul>
+                <div class="nav-group">
+                    <p class="nav-group-label">Connect</p>
+                    <ul class="nav-secondary">
+                    <li><a href="https://blog.skaronis.com" class="nav-link" rel="noopener">Substack</a></li>
+                    <li><a href="https://x.com/peter_skaronis" class="nav-link" rel="noopener">X</a></li>
+                    <li><a href="https://www.linkedin.com/in/peterskaronis/" class="nav-link" rel="noopener">LinkedIn</a></li>
+                    <li><a href="https://unsplash.com/@skaronis" class="nav-link" rel="noopener">Unsplash</a></li>
+                    </ul>
+                </div>
+            </nav>
+            <a href="mailto:peter.skaronis@techimpossible.com" class="sidebar-cta">Say hello</a>
+        </aside>
+        <button type="button" class="sidebar-backdrop" id="sidebar-backdrop" aria-label="Close menu" hidden></button>
         <!-- site-nav:end -->
         <header>
             <a href="/" class="back-link">&larr; Home</a>
@@ -1066,11 +1090,11 @@
         <footer class="with-border">
             <div class="footer-links">
                 <a href="/">Home</a>
-                <a href="/blog/">Blog</a>
+                <a href="/blog/">Writing</a>
                 <a href="/about">About</a>
                 <a href="/now">Now</a>
                 <a href="/library">Library</a>
-                <a href="https://x.com/peter_skaronis">Twitter</a>
+                <a href="https://x.com/peter_skaronis">X</a>
                 <a href="https://www.linkedin.com/in/peterskaronis/">LinkedIn</a>
             </div>
             <p class="copyright">Made in Vancouver 🇨🇦</p>
@@ -1428,5 +1452,6 @@
   else runScan();
 })();
 </script>
+    <script src="/scripts/site-shell.js"></script>
 </body>
 </html>

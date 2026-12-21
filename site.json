@@ -95,18 +95,21 @@
   "selectedProjects": [
     {
       "name": "Running a Multi-Agent Security Company",
+      "meta": "Case study · Techimpossible",
       "description": "How Techimpossible uses autonomous agents across engineering, ops, compliance, and delivery.",
       "url": null,
       "writeupUrl": null
     },
     {
       "name": "BSides Vancouver 2025: Beyond Algorithms",
+      "meta": "Talk · BSides Vancouver",
       "description": "Why human reasoning and agency must come before AI automation in compliance.",
       "url": null,
       "writeupUrl": null
     },
     {
       "name": "Homeopathy Library",
+      "meta": "Reference library",
       "description": "Open-access historical archive with a Cloudflare Workers search engine.",
       "url": "https://homeopathylibrary.com",
       "writeupUrl": null
