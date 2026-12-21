@@ -533,13 +533,17 @@ function renderJsonLd() {
       '@type': 'ItemList',
       '@id': `${BASE}/#projects`,
       name: 'Projects',
-      itemListElement: SITE.projects.map((p, i) => ({
-        '@type': 'ListItem',
-        position: i + 1,
-        name: p.name,
-        description: p.description,
-        url: p.url
-      }))
+      itemListElement: SITE.projects.map((p, i) => {
+        const item = {
+          '@type': 'ListItem',
+          position: i + 1,
+          name: p.name,
+          description: p.description
+        };
+        const href = safeUrl(p.url);
+        if (href) item.url = href;
+        return item;
+      })
     }
   ];
 
