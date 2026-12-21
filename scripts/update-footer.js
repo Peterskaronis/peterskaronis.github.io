@@ -82,14 +82,10 @@ const FOOTER_LINKS = [
 const COPYRIGHT = 'Made in Vancouver \u{1F1E8}\u{1F1E6}';
 const CONTACT_EMAIL = 'peter.skaronis@techimpossible.com';
 
-// Open brushstroke zen circle (ensō). Inline so every page shares one mark
-// without another asset request; color comes from CSS via currentColor.
-const SIDEBAR_ENSO = [
-  '<svg class="sidebar-enso" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" focusable="false">',
-  // Open at ~1–2 o’clock so the gap reads at 36–40px; slight oval for brush feel.
-  '<path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M31.4 13.2c4.2 4.2 5.1 11.4 1.6 16.8-4.2 6.4-13.4 8.2-20.2 3.8C6.2 29.6 3.8 20.2 7.8 13.6c3.4-5.6 10.6-8.4 17.2-6.6"/>',
-  '</svg>'
-].join('');
+// Peter's calligraphic brushstroke ensō. Root-absolute src so the same mark
+// resolves at /, /blog/<slug>/ and /library/<slug>/ (same rule as NAV_LINKS).
+const SIDEBAR_ENSO =
+  '<img src="/images/enso.webp" alt="" class="sidebar-enso" width="42" height="42" aria-hidden="true">';
 
 function renderFooter(indent = '    ') {
   const links = FOOTER_LINKS

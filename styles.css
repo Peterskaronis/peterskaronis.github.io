@@ -84,16 +84,11 @@ a:focus-visible {
 }
 
 .sidebar-enso {
-    width: 40px;
-    height: 40px;
+    width: 42px;
+    height: 42px;
     flex-shrink: 0;
     display: block;
-    color: #030911;
-    transition: color 0.2s ease;
-}
-
-.sidebar-profile:hover .sidebar-enso {
-    color: var(--accent);
+    object-fit: contain;
 }
 
 /* Desktop: ensō only — name lives in the page hero. Mobile top bar
@@ -1227,6 +1222,7 @@ article strong {
     .sidebar-enso {
         width: 36px;
         height: 36px;
+        object-fit: contain;
     }
 
     .sidebar-name {

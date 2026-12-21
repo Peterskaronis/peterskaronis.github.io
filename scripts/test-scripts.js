@@ -677,6 +677,8 @@ test('the menu goes just before the page header, once', () => {
   assert.strictEqual((out.match(/<nav class="site-nav"/g) || []).length, 1);
   assert.ok(out.includes('site-sidebar'), 'Braun sidebar missing');
   assert.ok(out.includes('sidebar-enso'), 'ensō mark missing');
+  assert.ok(out.includes('src="/images/enso.webp"'), 'ensō image path missing');
+  assert.ok(!out.includes('<svg class="sidebar-enso"'), 'geometric SVG ensō should be replaced by image');
   assert.ok(!out.includes('sidebar-photo'), 'sidebar portrait should be replaced by ensō');
   assert.ok(out.indexOf('site-nav:end') < out.indexOf('<header>'), out);
 });
@@ -722,12 +724,15 @@ test('every built page outside the skip list carries exactly one menu', () => {
     assert.strictEqual((html.match(/<nav class="site-nav"/g) || []).length, 1, rel);
     assert.ok(html.includes('site-sidebar'), `${rel} missing Braun sidebar`);
     assert.ok(html.includes('sidebar-enso'), `${rel} missing ensō mark`);
+    assert.ok(html.includes('src="/images/enso.webp"'), `${rel} missing ensō image path`);
+    assert.ok(!html.includes('<svg class="sidebar-enso"'), `${rel} still has geometric SVG ensō`);
     assert.ok(!html.includes('sidebar-photo'), `${rel} still has sidebar portrait`);
     assert.ok(html.includes('/scripts/site-shell.js'), `${rel} missing shell script`);
   }
   // Homepage hero keeps the portrait; only the sidebar mark changes.
   const home = fs.readFileSync(path.join(seo.ROOT, 'index.html'), 'utf8');
   assert.ok(home.includes('hero-photo'), 'homepage hero portrait must stay');
+  assert.ok(fs.existsSync(path.join(seo.ROOT, 'images', 'enso.webp')), 'images/enso.webp missing');
   for (const rel of chrome.SKIP_FILES) {
     const html = fs.readFileSync(path.join(seo.ROOT, rel), 'utf8');
     assert.ok(!html.includes('site-nav'), `${rel} is full-screen and must stay chrome-free`);
