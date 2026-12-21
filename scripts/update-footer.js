@@ -82,7 +82,6 @@ const FOOTER_LINKS = [
 const COPYRIGHT = 'Made in Vancouver \u{1F1E8}\u{1F1E6}';
 const CONTACT_EMAIL = 'peter.skaronis@techimpossible.com';
 const PHOTO = '/assets/Peter-Skaronis-Profile-Photo-Small-circle.webp';
-const TAGLINE = 'Founder &amp; CEO, Techimpossible. vCISO &amp; builder.';
 
 function renderFooter(indent = '    ') {
   const links = FOOTER_LINKS
@@ -126,15 +125,14 @@ function renderNav(indent, urlPath) {
 
   // Brand link stays a plain home affordance; aria-current lives on the Home
   // nav item so only one landmark is marked current (a11y + sitelinks clarity).
+  // Desktop shows only the portrait (name is redundant next to the hero);
+  // .sidebar-name stays in the DOM for the mobile top bar via CSS.
   return [
     `${indent}${NAV_START}`,
     `${indent}<aside class="site-sidebar" id="site-sidebar">`,
-    `${indent}    <a href="/" class="sidebar-profile site-nav-home">`,
-    `${indent}        <img class="sidebar-photo" src="${PHOTO}" width="64" height="64" alt="Portrait of Peter Skaronis" decoding="async">`,
-    `${indent}        <span>`,
-    `${indent}            <span class="sidebar-name">Peter Skaronis</span>`,
-    `${indent}            <span class="sidebar-tagline">${TAGLINE}</span>`,
-    `${indent}        </span>`,
+    `${indent}    <a href="/" class="sidebar-profile site-nav-home" aria-label="Peter Skaronis — Home">`,
+    `${indent}        <img class="sidebar-photo" src="${PHOTO}" width="64" height="64" alt="" decoding="async">`,
+    `${indent}        <span class="sidebar-name">Peter Skaronis</span>`,
     `${indent}    </a>`,
     `${indent}    <button type="button" class="sidebar-toggle" id="sidebar-toggle" aria-controls="site-sidebar" aria-expanded="false">Menu</button>`,
     `${indent}    <nav class="site-nav" aria-label="Main">`,
