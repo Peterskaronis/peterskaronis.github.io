@@ -664,6 +664,8 @@ a.case-card:hover {
     display: block;
     width: 100%;
     height: 100%;
+    margin: 0; /* beat `article img` — case cards are <article> */
+    border-radius: 0; /* figure clips the corners */
     object-fit: cover;
     transition: transform 0.35s ease;
 }

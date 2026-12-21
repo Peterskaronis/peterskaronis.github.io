@@ -794,6 +794,12 @@ test('card media rejects unsafe image URLs', () => {
   assert.ok(seo.renderCardMedia('/images/cards/x.webp').includes('src="/images/cards/x.webp"'));
 });
 
+test('card-media images beat the article img margin rule used by case cards', () => {
+  const css = fs.readFileSync(path.join(seo.ROOT, 'styles.css'), 'utf8');
+  assert.ok(/\.card-media img\s*\{[\s\S]*?margin:\s*0/.test(css), 'case cards are <article>; card-media imgs need margin: 0');
+  assert.ok(/prefers-reduced-motion:\s*reduce/.test(css), 'hover zoom must respect reduced motion');
+});
+
 test('archive and library pages load the shared Braun stylesheet', () => {
   for (const rel of [
     'archive.html',
