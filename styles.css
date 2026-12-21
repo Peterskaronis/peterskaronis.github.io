@@ -81,19 +81,22 @@ a:focus-visible {
 
 .sidebar-profile:hover {
     color: inherit;
-    opacity: 0.92;
 }
 
-.sidebar-photo {
-    width: 64px;
-    height: 64px;
-    border-radius: 50%;
-    object-fit: cover;
-    background: var(--card-tint);
+.sidebar-enso {
+    width: 40px;
+    height: 40px;
     flex-shrink: 0;
+    display: block;
+    color: #030911;
+    transition: color 0.2s ease;
 }
 
-/* Desktop: portrait only — name lives in the page hero. Mobile top bar
+.sidebar-profile:hover .sidebar-enso {
+    color: var(--accent);
+}
+
+/* Desktop: ensō only — name lives in the page hero. Mobile top bar
    shows the name beside the Menu button (see max-width: 900px). */
 .sidebar-name {
     display: none;
@@ -1221,7 +1224,7 @@ article strong {
         min-width: 0;
     }
 
-    .sidebar-photo {
+    .sidebar-enso {
         width: 36px;
         height: 36px;
     }
