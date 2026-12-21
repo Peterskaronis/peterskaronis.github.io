@@ -533,13 +533,17 @@ function renderJsonLd() {
       '@type': 'ItemList',
       '@id': `${BASE}/#projects`,
       name: 'Projects',
-      itemListElement: SITE.projects.map((p, i) => ({
-        '@type': 'ListItem',
-        position: i + 1,
-        name: p.name,
-        description: p.description,
-        url: p.url
-      }))
+      itemListElement: SITE.projects.map((p, i) => {
+        const item = {
+          '@type': 'ListItem',
+          position: i + 1,
+          name: p.name,
+          description: p.description
+        };
+        const href = safeUrl(p.url);
+        if (href) item.url = href;
+        return item;
+      })
     }
   ];
 
@@ -671,7 +675,11 @@ function renderLlmsTxt() {
 
   out.push('## Projects');
   out.push('');
-  for (const p of SITE.projects) out.push(link(p.name, p.url, p.description));
+  for (const p of SITE.projects) {
+    const href = safeUrl(p.url);
+    if (href) out.push(link(p.name, href, p.description));
+    else out.push(`- **${escapeMarkdownInline(p.name)}**: ${escapeMarkdownInline(p.description)}`);
+  }
   out.push('');
 
   out.push('## Reading');

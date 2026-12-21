@@ -103,14 +103,6 @@
       "image": "/images/cards/multi-agent-security-company.webp"
     },
     {
-      "name": "BSides Vancouver 2025: Beyond Algorithms",
-      "meta": "Talk · BSides Vancouver",
-      "description": "Why human reasoning and agency must come before AI automation in compliance.",
-      "url": null,
-      "writeupUrl": null,
-      "image": "/images/cards/bsides-vancouver-beyond-algorithms.webp"
-    },
-    {
       "name": "Homeopathy Library",
       "meta": "Reference library",
       "description": "Open-access historical archive with a Cloudflare Workers search engine.",
@@ -205,6 +197,13 @@
       "meta": "Unsplash",
       "description": "Landscape photography, released free on Unsplash.",
       "image": "/images/cards/photography.webp"
+    },
+    {
+      "name": "BSides Vancouver 2025: Beyond Algorithms",
+      "url": null,
+      "meta": "Talk · BSides Vancouver",
+      "description": "Why human reasoning and agency must come before AI automation in compliance.",
+      "image": "/images/cards/bsides-vancouver-beyond-algorithms.webp"
     }
   ],
 
